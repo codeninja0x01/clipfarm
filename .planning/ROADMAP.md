@@ -33,10 +33,13 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Template supports conditional content blocks (enable/disable sections)
   5. Template version system with semantic versioning exists and prevents modification of published versions
 
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] (Plans will be added during phase planning)
+- [ ] 01-01-PLAN.md — Project foundation and Zod schemas for all content blocks
+- [ ] 01-02-PLAN.md — Content block components (Text, Image, Video, Audio, GIF, Lottie, Caption)
+- [ ] 01-03-PLAN.md — Educational templates (16:9 and 9:16) with version registry
+- [ ] 01-04-PLAN.md — Render verification and visual testing
 
 ### Phase 2: Database & API
 **Goal**: External systems can submit render requests via HTTP and query job status
@@ -102,11 +105,11 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Template System | 0/TBD | Not started | - |
+| 1. Template System | 0/4 | Ready to execute | - |
 | 2. Database & API | 0/TBD | Not started | - |
 | 3. Job Queue & Workers | 0/TBD | Not started | - |
 | 4. Storage & Webhooks | 0/TBD | Not started | - |
 
 ---
 *Roadmap created: 2026-01-21*
-*Last updated: 2026-01-21 after initial roadmap creation*
+*Last updated: 2026-01-21 after Phase 1 planning*
