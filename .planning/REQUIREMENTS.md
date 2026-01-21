@@ -122,13 +122,62 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| (To be populated during roadmap creation) | | |
+| API-01 | Phase 2 | Pending |
+| API-02 | Phase 2 | Pending |
+| API-03 | Phase 2 | Pending |
+| API-04 | Phase 2 | Pending |
+| QUEUE-01 | Phase 3 | Pending |
+| QUEUE-02 | Phase 3 | Pending |
+| QUEUE-03 | Phase 3 | Pending |
+| QUEUE-04 | Phase 3 | Pending |
+| WORKER-01 | Phase 3 | Pending |
+| WORKER-02 | Phase 3 | Pending |
+| WORKER-03 | Phase 3 | Pending |
+| WORKER-04 | Phase 3 | Pending |
+| STORAGE-01 | Phase 4 | Pending |
+| STORAGE-02 | Phase 4 | Pending |
+| STORAGE-03 | Phase 4 | Pending |
+| WEBHOOK-01 | Phase 4 | Pending |
+| WEBHOOK-02 | Phase 4 | Pending |
+| WEBHOOK-03 | Phase 4 | Pending |
+| WEBHOOK-04 | Phase 4 | Pending |
+| TEMPLATE-01 | Phase 1 | Pending |
+| TEMPLATE-02 | Phase 1 | Pending |
+| TEMPLATE-03 | Phase 1 | Pending |
+| TEMPLATE-04 | Phase 1 | Pending |
+| TEMPLATE-05 | Phase 1 | Pending |
+| CONTENT-01 | Phase 1 | Pending |
+| CONTENT-02 | Phase 1 | Pending |
+| CONTENT-03 | Phase 1 | Pending |
+| CONTENT-04 | Phase 1 | Pending |
+| CONTENT-05 | Phase 1 | Pending |
+| CONTENT-06 | Phase 1 | Pending |
+| CONTENT-07 | Phase 1 | Pending |
+| EDIT-01 | Phase 1 | Pending |
+| EDIT-02 | Phase 1 | Pending |
+| EDIT-03 | Phase 1 | Pending |
+| EDIT-04 | Phase 1 | Pending |
+| VALID-01 | Phase 2 | Pending |
+| VALID-02 | Phase 2 | Pending |
+| VALID-03 | Phase 2 | Pending |
+| VALID-04 | Phase 2 | Pending |
+| VALID-05 | Phase 2 | Pending |
+| RELIABLE-01 | Phase 3 | Pending |
+| RELIABLE-02 | Phase 3 | Pending |
+| RELIABLE-03 | Phase 3 | Pending |
+| RELIABLE-04 | Phase 3 | Pending |
 
 **Coverage:**
-- v1 requirements: 38 total
-- Mapped to phases: (pending roadmap)
-- Unmapped: (pending roadmap)
+- v1 requirements: 44 total
+- Mapped to phases: 44/44 (100%)
+- Unmapped: 0
+
+**By Phase:**
+- Phase 1 (Template System): 16 requirements
+- Phase 2 (Database & API): 9 requirements
+- Phase 3 (Job Queue & Workers): 12 requirements
+- Phase 4 (Storage & Webhooks): 7 requirements
 
 ---
 *Requirements defined: 2026-01-21*
-*Last updated: 2026-01-21 after initial definition*
+*Last updated: 2026-01-21 after roadmap creation (traceability populated)*
