@@ -6,7 +6,8 @@
     "studio": "remotion studio",
     "build": "remotion render",
     "upgrade": "remotion upgrade",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:render": "npx tsx test/render-test.ts"
   },
   "keywords": [],
   "author": "",

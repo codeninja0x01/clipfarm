@@ -1,0 +1,28 @@
+{
+  "templateId": "educational-16x9",
+  "version": "1.0.0",
+  "fps": 30,
+  "targetDurationFrames": 150,
+  "textBlocks": [
+    {
+      "id": "title",
+      "text": "Introduction to Remotion",
+      "enabled": true,
+      "startFrame": 0,
+      "durationFrames": 150
+    },
+    {
+      "id": "subtitle",
+      "text": "Building programmatic videos",
+      "enabled": true,
+      "startFrame": 30,
+      "durationFrames": 120
+    }
+  ],
+  "imageBlocks": [],
+  "videoBlocks": [],
+  "audioBlocks": [],
+  "gifBlocks": [],
+  "lottieBlocks": [],
+  "captionBlock": null
+}

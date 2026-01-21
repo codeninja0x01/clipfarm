@@ -25,12 +25,14 @@ import { calculateMetadata as calc9x16 } from './compositions/Educational9x16/me
 
 // Version constant - update when releasing new template versions
 const TEMPLATE_VERSION = '1.0.0';
+// Format version for composition ID (periods not allowed by Remotion)
+const TEMPLATE_VERSION_ID = TEMPLATE_VERSION.replace(/\./g, '-');
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition
-        id={`educational-16x9-v${TEMPLATE_VERSION}`}
+        id={`educational-16x9-v${TEMPLATE_VERSION_ID}`}
         component={Educational16x9}
         durationInFrames={300}
         fps={30}
@@ -58,7 +60,7 @@ export const RemotionRoot: React.FC = () => {
         }}
       />
       <Composition
-        id={`educational-9x16-v${TEMPLATE_VERSION}`}
+        id={`educational-9x16-v${TEMPLATE_VERSION_ID}`}
         component={Educational9x16}
         durationInFrames={300}
         fps={30}
