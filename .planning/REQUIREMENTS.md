@@ -41,28 +41,28 @@
 
 ### Template — Template System
 
-- [ ] **TEMPLATE-01**: System maintains registry of available templates with versions
-- [ ] **TEMPLATE-02**: Template versions use semantic versioning (major.minor.patch)
-- [ ] **TEMPLATE-03**: Published template versions are immutable
-- [ ] **TEMPLATE-04**: Template can output multiple aspect ratios (16:9, 9:16) from same render request
-- [ ] **TEMPLATE-05**: System rejects requests referencing unknown or deprecated template versions
+- [x] **TEMPLATE-01**: System maintains registry of available templates with versions
+- [x] **TEMPLATE-02**: Template versions use semantic versioning (major.minor.patch)
+- [x] **TEMPLATE-03**: Published template versions are immutable
+- [x] **TEMPLATE-04**: Template can output multiple aspect ratios (16:9, 9:16) from same render request
+- [x] **TEMPLATE-05**: System rejects requests referencing unknown or deprecated template versions
 
 ### Content — Media Block Support
 
-- [ ] **CONTENT-01**: Template supports text content blocks (titles, captions, scripts)
-- [ ] **CONTENT-02**: Template supports image blocks via URL references
-- [ ] **CONTENT-03**: Template supports video blocks via URL references
-- [ ] **CONTENT-04**: Template supports GIF blocks via @remotion/gif
-- [ ] **CONTENT-05**: Template supports audio blocks via URL references (music, voiceovers)
-- [ ] **CONTENT-06**: Template supports Lottie animation blocks via @remotion/lottie
-- [ ] **CONTENT-07**: Template supports caption/subtitle blocks via @remotion/captions with SRT/VTT files
+- [x] **CONTENT-01**: Template supports text content blocks (titles, captions, scripts)
+- [x] **CONTENT-02**: Template supports image blocks via URL references
+- [x] **CONTENT-03**: Template supports video blocks via URL references
+- [x] **CONTENT-04**: Template supports GIF blocks via @remotion/gif
+- [x] **CONTENT-05**: Template supports audio blocks via URL references (music, voiceovers)
+- [x] **CONTENT-06**: Template supports Lottie animation blocks via @remotion/lottie
+- [x] **CONTENT-07**: Template supports caption/subtitle blocks via @remotion/captions with SRT/VTT files
 
 ### Editing — Declarative Instructions
 
-- [ ] **EDIT-01**: System accepts content substitution instructions (text, media URLs)
-- [ ] **EDIT-02**: System accepts conditional block instructions (enable/disable sections)
-- [ ] **EDIT-03**: System accepts timing adjustment instructions within template constraints
-- [ ] **EDIT-04**: System rejects runtime modification of template-owned layout, animation, or styling
+- [x] **EDIT-01**: System accepts content substitution instructions (text, media URLs)
+- [x] **EDIT-02**: System accepts conditional block instructions (enable/disable sections)
+- [x] **EDIT-03**: System accepts timing adjustment instructions within template constraints
+- [x] **EDIT-04**: System rejects runtime modification of template-owned layout, animation, or styling
 
 ### Validation — Input Safety
 
