@@ -12,7 +12,7 @@ ClipFarm delivers automated video rendering through four foundational phases: bu
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Template System** - Versioned templates with multi-format rendering and content block composition
+- [x] **Phase 1: Template System** - Versioned templates with multi-format rendering and content block composition
 - [ ] **Phase 2: Database & API** - HTTP interface with schema validation and job persistence
 - [ ] **Phase 3: Job Queue & Workers** - Asynchronous rendering with BullMQ and Remotion workers
 - [ ] **Phase 4: Storage & Webhooks** - S3 upload and callback delivery to orchestrators
@@ -36,10 +36,10 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 4 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Project foundation and Zod schemas for all content blocks
-- [ ] 01-02-PLAN.md — Content block components (Text, Image, Video, Audio, GIF, Lottie, Caption)
-- [ ] 01-03-PLAN.md — Educational templates (16:9 and 9:16) with version registry
-- [ ] 01-04-PLAN.md — Render verification and visual testing
+- [x] 01-01-PLAN.md — Project foundation and Zod schemas for all content blocks
+- [x] 01-02-PLAN.md — Content block components (Text, Image, Video, Audio, GIF, Lottie, Caption)
+- [x] 01-03-PLAN.md — Educational templates (16:9 and 9:16) with version registry
+- [x] 01-04-PLAN.md — Render verification and visual testing
 
 ### Phase 2: Database & API
 **Goal**: External systems can submit render requests via HTTP and query job status
@@ -55,10 +55,12 @@ Plans:
   4. Job state persists in database and is queryable by job ID
   5. Database maintains template registry with version information
 
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] (Plans will be added during phase planning)
+- [ ] 02-01-PLAN.md — Infrastructure setup (BullMQ, Redis, dependencies)
+- [ ] 02-02-PLAN.md — Render API endpoint with extended validation
+- [ ] 02-03-PLAN.md — Job status query endpoint
 
 ### Phase 3: Job Queue & Workers
 **Goal**: Render jobs process asynchronously with retry logic and state tracking
@@ -105,11 +107,11 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Template System | 4/4 | ✓ Complete | 2026-01-21 |
-| 2. Database & API | 0/TBD | Ready to plan | - |
+| 1. Template System | 4/4 | Complete | 2026-01-21 |
+| 2. Database & API | 0/3 | Planned | - |
 | 3. Job Queue & Workers | 0/TBD | Not started | - |
 | 4. Storage & Webhooks | 0/TBD | Not started | - |
 
 ---
 *Roadmap created: 2026-01-21*
-*Last updated: 2026-01-21 after Phase 1 completion*
+*Last updated: 2026-01-21 after Phase 2 planning*
