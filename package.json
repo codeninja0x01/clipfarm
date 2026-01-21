@@ -1,0 +1,37 @@
+{
+  "name": "clipfarm",
+  "version": "1.0.0",
+  "description": "Automated video rendering platform with Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "build": "remotion render",
+    "upgrade": "remotion upgrade",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@remotion/bundler": "4.0.406",
+    "@remotion/captions": "4.0.406",
+    "@remotion/cli": "4.0.406",
+    "@remotion/gif": "4.0.406",
+    "@remotion/google-fonts": "4.0.406",
+    "@remotion/layout-utils": "4.0.406",
+    "@remotion/lottie": "4.0.406",
+    "@remotion/renderer": "4.0.406",
+    "@remotion/zod-types": "4.0.406",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.406",
+    "zod": "3.22.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "eslint": "^8.56.0",
+    "prettier": "^3.1.1",
+    "typescript": "^5.3.3"
+  }
+}
