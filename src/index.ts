@@ -1,8 +1,7 @@
 import { registerRoot } from 'remotion';
+import { RemotionRoot } from './Root';
 
 // This is the entry point for Remotion
-// Compositions will be registered here as templates are created
+// Compositions are registered in Root.tsx
 
-registerRoot(() => {
-  return null;
-});
+registerRoot(RemotionRoot);
