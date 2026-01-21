@@ -11,28 +11,28 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 ## Current Position
 
 Phase: 1 of 4 (Template System)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-01-21 — Roadmap created with 4 phases
+Plan: 1 of TBD in current phase
+Status: In progress
+Last activity: 2026-01-21 — Completed 01-01-PLAN.md (Template System Foundation)
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [█░░░░░░░░░] ~10%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: - min
-- Total execution time: 0.0 hours
+- Total plans completed: 1
+- Average duration: 7 min
+- Total execution time: 0.1 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 01-template-system | 1 | 7 min | 7 min |
 
 **Recent Trend:**
-- Last 5 plans: (none yet)
-- Trend: Not established
+- Last 5 plans: 01-01 (7 min)
+- Trend: Not established (need 5+ data points)
 
 *Updated after each plan completion*
 
@@ -47,6 +47,9 @@ Recent decisions affecting current work:
 - Strict template/runtime separation (prevents breaking changes, enables safe versioning)
 - Fully async processing (educational video renders take minutes, avoid long HTTP requests)
 - Semantic versioning for templates (allows evolution without breaking workflows)
+- All @remotion/* packages locked at exact version 4.0.406 to prevent inter-package communication failures (01-01)
+- All schemas use .strict() to enforce EDIT-04 rejection of template-owned properties (01-01)
+- Template registry maintains all valid template/version combinations for TEMPLATE-05 enforcement (01-01)
 
 ### Pending Todos
 
@@ -58,6 +61,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-21 (roadmap creation)
-Stopped at: Roadmap created with 4 phases, ready to plan Phase 1
+Last session: 2026-01-21 15:04 UTC
+Stopped at: Completed 01-01-PLAN.md (Template System Foundation)
 Resume file: None
