@@ -11,28 +11,28 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 ## Current Position
 
 Phase: 1 of 4 (Template System)
-Plan: 2 of TBD in current phase
+Plan: 3 of TBD in current phase
 Status: In progress
-Last activity: 2026-01-21 — Completed 01-02-PLAN.md (Content Block Components)
+Last activity: 2026-01-21 — Completed 01-03-PLAN.md (Educational Templates)
 
-Progress: [██░░░░░░░░] ~20%
+Progress: [███░░░░░░░] ~30%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 6 min
-- Total execution time: 0.2 hours
+- Total plans completed: 3
+- Average duration: 5.3 min
+- Total execution time: 0.3 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-template-system | 2 | 12 min | 6 min |
+| 01-template-system | 3 | 16 min | 5.3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (7 min), 01-02 (5 min)
-- Trend: Not established (need 5+ data points)
+- Last 5 plans: 01-01 (7 min), 01-02 (5 min), 01-03 (4 min)
+- Trend: Improving (average decreasing)
 
 *Updated after each plan completion*
 
@@ -53,6 +53,9 @@ Recent decisions affecting current work:
 - Components accept style/className props for template positioning but never implement their own layout (01-02)
 - All animations use useCurrentFrame() for deterministic rendering, no useState/useEffect timers (01-02)
 - Async resources (Lottie, Captions) use delayRender/continueRender for proper loading (01-02)
+- Both 16:9 and 9:16 templates use same schema - only layout differs (01-03)
+- Composition IDs follow format: {template-name}-v{semver} for explicit version tracking (01-03)
+- Layout zones defined as separate components (TitleZone, ContentZone, CaptionZone) for clear separation (01-03)
 
 ### Pending Todos
 
@@ -64,6 +67,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-21 15:12 UTC
-Stopped at: Completed 01-02-PLAN.md (Content Block Components)
+Last session: 2026-01-21 15:20 UTC
+Stopped at: Completed 01-03-PLAN.md (Educational Templates)
 Resume file: None
