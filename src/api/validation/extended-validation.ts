@@ -161,13 +161,13 @@ function validateDurationLimits(data: EditingInstruction): { valid: true } | { v
     };
   }
 
-  // Check individual block durations
+  // Check individual block durations (block-based templates only)
   const allBlocks = [
-    ...data.videoBlocks,
-    ...data.audioBlocks,
-    ...data.imageBlocks,
-    ...data.gifBlocks,
-    ...data.lottieBlocks,
+    ...(data.videoBlocks || []),
+    ...(data.audioBlocks || []),
+    ...(data.imageBlocks || []),
+    ...(data.gifBlocks || []),
+    ...(data.lottieBlocks || []),
   ];
 
   for (const block of allBlocks) {
@@ -177,6 +177,19 @@ function validateDurationLimits(data: EditingInstruction): { valid: true } | { v
         valid: false,
         error: `Block "${block.id}" duration exceeds maximum of ${maxMinutes} minutes (${VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES} frames). Requested: ${block.durationFrames} frames.`,
       };
+    }
+  }
+
+  // Check scene durations (scene-based templates)
+  if ('scenes' in data && Array.isArray(data.scenes)) {
+    for (const scene of data.scenes) {
+      if ((scene as any).durationFrames && (scene as any).durationFrames > VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES) {
+        const maxMinutes = Math.floor(VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES / (data.fps * 60));
+        return {
+          valid: false,
+          error: `Scene "${(scene as any).id}" duration exceeds maximum of ${maxMinutes} minutes (${VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES} frames). Requested: ${(scene as any).durationFrames} frames.`,
+        };
+      }
     }
   }
 
@@ -207,12 +220,12 @@ function validateNoContradictions(data: EditingInstruction): { valid: true } | {
   const allBlockIds = new Map<string, string[]>();
 
   const blockTypes = [
-    { name: 'textBlocks', blocks: data.textBlocks },
-    { name: 'imageBlocks', blocks: data.imageBlocks },
-    { name: 'videoBlocks', blocks: data.videoBlocks },
-    { name: 'audioBlocks', blocks: data.audioBlocks },
-    { name: 'gifBlocks', blocks: data.gifBlocks },
-    { name: 'lottieBlocks', blocks: data.lottieBlocks },
+    { name: 'textBlocks', blocks: data.textBlocks || [] },
+    { name: 'imageBlocks', blocks: data.imageBlocks || [] },
+    { name: 'videoBlocks', blocks: data.videoBlocks || [] },
+    { name: 'audioBlocks', blocks: data.audioBlocks || [] },
+    { name: 'gifBlocks', blocks: data.gifBlocks || [] },
+    { name: 'lottieBlocks', blocks: data.lottieBlocks || [] },
   ] as const;
 
   for (const { name, blocks } of blockTypes) {
@@ -236,7 +249,7 @@ function validateNoContradictions(data: EditingInstruction): { valid: true } | {
     }
   }
 
-  // Check for timing contradictions
+  // Check for timing contradictions (block-based templates only)
   if (data.targetDurationFrames) {
     for (const { name, blocks } of blockTypes) {
       for (const block of blocks) {
@@ -251,6 +264,21 @@ function validateNoContradictions(data: EditingInstruction): { valid: true } | {
           };
         }
       }
+    }
+  }
+
+  // Scene-based templates: Check for duplicate scene IDs
+  if ('scenes' in data && Array.isArray(data.scenes)) {
+    const sceneIds = new Set<string>();
+    for (const scene of data.scenes) {
+      const id = (scene as any).id;
+      if (sceneIds.has(id)) {
+        return {
+          valid: false,
+          error: `Duplicate scene ID "${id}". Each scene must have a unique ID.`,
+        };
+      }
+      sceneIds.add(id);
     }
   }
 

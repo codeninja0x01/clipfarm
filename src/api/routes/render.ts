@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { v4 as uuidv4 } from 'uuid';
 import { validateRenderRequest } from '../validation/extended-validation';
 import { enqueueRenderJob } from '../queue/render-queue';
-import { unifiedEditingInstructionSchema } from '../../shared/schemas';
+import { renderRequestSchema } from '../../shared/schemas';
 import type { RenderJobData } from '../queue/types';
 
 /**
@@ -45,7 +45,7 @@ export const renderRoutes: FastifyPluginAsync = async (fastify: FastifyInstance)
       schema: {
         description: 'Submit a video render request (supports both block-based and scene-based formats)',
         tags: ['render'],
-        body: unifiedEditingInstructionSchema,
+        body: renderRequestSchema,
         response: {
           202: acceptedResponseSchema,
           400: errorResponseSchema,
