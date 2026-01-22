@@ -130,6 +130,67 @@ export const captionBlockSchema = z
   .strict();
 
 /**
+ * CONTENT-08: Caption Style Schema
+ * Styling options for caption appearance
+ */
+export const captionStyleSchema = z
+  .object({
+    color: z.string().default('#FFFFFF').describe('Text color'),
+    backgroundColor: z.string().default('rgba(0,0,0,0.8)').describe('Background color'),
+    fontSize: z.number().int().positive().default(32).describe('Font size in pixels'),
+    fontWeight: z.enum(['normal', 'bold', '500', '600', '700']).default('bold').describe('Font weight'),
+    fontFamily: z.string().optional().describe('Font family - uses template default if not provided'),
+    padding: z.string().optional().describe('CSS padding (e.g., "10px 20px")'),
+    borderRadius: z.number().optional().describe('Border radius in pixels'),
+  })
+  .strict();
+
+/**
+ * CONTENT-09: Caption Animation Schema
+ * Animation options for caption entrance and exit
+ */
+export const captionAnimationSchema = z
+  .object({
+    enter: z.enum(['none', 'fadeIn', 'slideUp', 'slideDown', 'scaleIn']).default('fadeIn').describe('Entrance animation'),
+    exit: z.enum(['none', 'fadeOut', 'slideUp', 'slideDown', 'scaleOut']).default('fadeOut').describe('Exit animation'),
+    duration: z.number().int().positive().default(10).describe('Animation duration in frames'),
+  })
+  .strict();
+
+/**
+ * CONTENT-10: Caption Position Schema
+ * Position options for caption placement
+ */
+export const captionPositionSchema = z
+  .object({
+    position: z.enum(['top', 'center', 'bottom']).default('bottom').describe('Vertical position anchor'),
+    yOffset: z.number().default(80).describe('Pixels from position anchor'),
+    xPadding: z.number().default(80).describe('Horizontal padding from edges'),
+  })
+  .strict();
+
+/**
+ * CONTENT-11: Global Caption Schema
+ * Enhanced caption schema with styling, animations, and positioning
+ * Supports both inline SRT content and URL fetching
+ */
+export const globalCaptionSchema = z
+  .object({
+    content: z.string().optional().describe('Inline SRT content'),
+    url: z.string().url().optional().describe('URL to SRT/VTT file'),
+    format: z.enum(['srt', 'vtt']).default('srt').describe('Caption format'),
+    enabled: z.boolean().default(true).describe('Enable/disable captions'),
+    startFrame: z.number().int().nonnegative().default(0).describe('When to start showing captions'),
+    style: captionStyleSchema.optional().describe('Caption styling options'),
+    animation: captionAnimationSchema.optional().describe('Caption animation options'),
+    position: captionPositionSchema.optional().describe('Caption position options'),
+  })
+  .strict()
+  .refine((data) => data.content !== undefined || data.url !== undefined, {
+    message: 'Either content or url must be provided',
+  });
+
+/**
  * Main Editing Instruction Schema
  * Combines all content block types with template versioning
  */
