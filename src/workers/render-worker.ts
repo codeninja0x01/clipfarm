@@ -53,7 +53,7 @@ worker.on('error', (err) => {
 });
 
 worker.on('completed', (job, result) => {
-  console.log(`[Worker] Job ${job.id} completed successfully`);
+  console.log(`[Worker] Job ${job.id} completed successfully (${result.renderDurationMs}ms)`);
 });
 
 worker.on('failed', (job, err) => {
