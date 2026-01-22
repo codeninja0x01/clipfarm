@@ -13,7 +13,7 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 Phase: 4 of 4 (Storage & Webhooks)
 Plan: 3 of 3 in current phase
 Status: Phase complete
-Last activity: 2026-01-22 — Completed quick task 005: Restore LessonVideo16x9 and Delete Educational Templates
+Last activity: 2026-01-22 — Completed quick task 006: Fix API Schema Validation to Accept LessonVideo16x9
 
 Progress: [██████████████] 100% (14 of 14 total plans complete)
 
@@ -109,6 +109,8 @@ Recent decisions affecting current work:
 - Scene schemas (intro, teaching, quiz, answer, outro, example, transition) restored to shared/schemas.ts for scene-based templates (quick-005)
 - Educational16x9 and Educational9x16 templates removed in favor of LessonVideo16x9 (quick-005)
 - Scene duration specified in durationFrames to match template implementation (quick-005)
+- Route-level validation is permissive (templateId/version only), full validation delegated to validateRenderRequest() (quick-006)
+- Extended validation functions handle both block-based and scene-based templates with optional array checks (quick-006)
 
 ### Pending Todos
 
@@ -120,8 +122,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-22T06:58:25Z
-Stopped at: Completed quick task 005 (Restore LessonVideo16x9 and Delete Educational Templates)
+Last session: 2026-01-22T07:24:43Z
+Stopped at: Completed quick task 006 (Fix API Schema Validation to Accept LessonVideo16x9)
 Resume file: None
 Next action: Production deployment or v2 planning
 
@@ -136,3 +138,4 @@ Quick tasks are standalone improvements outside planned phases:
 | 003 | API Schema Support for Scene-Based Templates | ✓ DONE | 2026-01-22 |
 | 004 | Refactor to Template-Specific Scene Schemas | ✓ DONE | 2026-01-22 |
 | 005 | Restore LessonVideo16x9 and Delete Educational Templates | ✓ DONE | 2026-01-22 |
+| 006 | Fix API Schema Validation to Accept LessonVideo16x9 | ✓ DONE | 2026-01-22 |
