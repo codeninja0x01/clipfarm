@@ -8,7 +8,9 @@
     "upgrade": "remotion upgrade",
     "test": "echo \"Error: no test specified\" && exit 1",
     "test:render": "npx tsx test/render-test.ts",
-    "test:api": "npx tsx test/api-test.ts"
+    "test:api": "npx tsx test/api-test.ts",
+    "worker": "npx tsx src/workers/render-worker.ts",
+    "worker:dev": "npx tsx --watch src/workers/render-worker.ts"
   },
   "keywords": [],
   "author": "",
