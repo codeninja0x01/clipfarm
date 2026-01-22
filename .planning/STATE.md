@@ -101,6 +101,9 @@ Recent decisions affecting current work:
 - Temp files deleted in try-finally block after upload to ensure cleanup even on upload failure (04-03)
 - Webhook failures don't block job error classification - job outcome determined by render/upload success (04-03)
 - Cleanup job lifecycle managed via startCleanupJob/stopCleanupJob tied to worker startup/shutdown (04-03)
+- Scene-based composition uses discriminated union for type-safe scene rendering with exhaustiveness checking (quick-002)
+- Per-scene backgrounds (color, image, video) enable visual variety for multi-section educational content (quick-002)
+- Dynamic duration calculation from scenes array allows n8n to control video length by adding/removing scenes (quick-002)
 
 ### Pending Todos
 
@@ -112,8 +115,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-22T04:52:24Z
-Stopped at: Completed quick task 001 (E2E Testing Guide)
+Last session: 2026-01-22T05:59:54Z
+Stopped at: Completed quick task 002 (Dynamic Scene-Level Editing)
 Resume file: None
 Next action: Production deployment or v2 planning
 
@@ -124,3 +127,4 @@ Quick tasks are standalone improvements outside planned phases:
 | ID | Name | Status | Completed |
 |----|------|--------|-----------|
 | 001 | E2E Testing Guide | ✓ DONE | 2026-01-22 |
+| 002 | Dynamic Scene-Level Editing | ✓ DONE | 2026-01-22 |
