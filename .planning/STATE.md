@@ -11,28 +11,29 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 ## Current Position
 
 Phase: 2 of 4 (Database & API)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-01-21 — Completed Phase 1 (Template System) with 4/4 plans verified
+Plan: 1 of 3 in current phase
+Status: In progress
+Last activity: 2026-01-22 — Completed 02-01-PLAN.md
 
-Progress: [█████░░░░░] ~50%
+Progress: [█████░░░░░] ~71% (5 of 7 known plans)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: 6.3 min
-- Total execution time: 0.4 hours
+- Total plans completed: 5
+- Average duration: 6.2 min
+- Total execution time: 0.5 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-template-system | 4 | 25 min | 6.3 min |
+| 02-database-and-api | 1 | 6 min | 6.0 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (7 min), 01-02 (5 min), 01-03 (4 min), 01-04 (9 min)
-- Trend: Stable (minor variance)
+- Last 5 plans: 01-02 (5 min), 01-03 (4 min), 01-04 (9 min), 02-01 (6 min)
+- Trend: Stable (consistent 5-9 min range)
 
 *Updated after each plan completion*
 
@@ -58,6 +59,9 @@ Recent decisions affecting current work:
 - Layout zones defined as separate components (TitleZone, ContentZone, CaptionZone) for clear separation (01-03)
 - Composition IDs must use dashes not periods (v1-0-0 not v1.0.0) to comply with Remotion validation (01-04)
 - Programmatic rendering workflow: bundle() → selectComposition() → renderMedia() (01-04)
+- Used fastify-type-provider-zod@1.0.0 (not latest) for zod@3.22.3 compatibility with Remotion (02-01)
+- BullMQ queue uses connection options directly to avoid IORedis type conflicts (02-01)
+- maxRetriesPerRequest: null in Redis connections required for BullMQ workers (02-01)
 
 ### Pending Todos
 
@@ -69,7 +73,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-21
-Stopped at: Completed Phase 1 (Template System) - all 4 plans verified and committed
+Last session: 2026-01-22
+Stopped at: Completed 02-01-PLAN.md (Queue Infrastructure)
 Resume file: None
-Next action: Plan Phase 2 (Database & API)
+Next action: Execute 02-02-PLAN.md (Render API endpoint) or 02-03-PLAN.md (Job status endpoint)
