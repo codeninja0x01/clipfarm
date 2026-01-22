@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Video } from 'remotion';
 import { z } from 'zod';
-import { backgroundSchema } from '../../../shared/schemas';
+import { backgroundSchema } from '../schema';
 
 /**
  * Layout zones for LessonVideo 16:9 template (1920x1080)

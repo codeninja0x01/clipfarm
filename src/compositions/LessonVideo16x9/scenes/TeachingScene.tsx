@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Sequence, useCurrentFrame, interpolate } from 'remotion';
 import { z } from 'zod';
-import { teachingSceneSchema } from '../../../shared/schemas';
+import { teachingSceneSchema } from '../schema';
 import {
   TextBlock,
   ImageBlock,
