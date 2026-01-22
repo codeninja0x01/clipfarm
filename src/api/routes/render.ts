@@ -71,7 +71,7 @@ export const renderRoutes: FastifyPluginAsync = async (fastify: FastifyInstance)
       const jobData: RenderJobData = {
         instruction: validation.data,
         submittedAt: new Date().toISOString(),
-        // webhookUrl could be extracted from request headers or body in future
+        webhookUrl: validation.data.webhookUrl,
       };
 
       // Enqueue job (non-blocking)

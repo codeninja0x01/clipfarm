@@ -165,6 +165,11 @@ export const editingInstructionSchema = z
       .record(z.unknown())
       .optional()
       .describe('Optional metadata like requester ID, timestamp'),
+    webhookUrl: z
+      .string()
+      .url()
+      .optional()
+      .describe('Optional webhook URL for job completion callback'),
   })
   .strict();
 
