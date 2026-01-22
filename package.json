@@ -10,6 +10,8 @@
     "test:render": "npx tsx test/render-test.ts",
     "test:api": "npx tsx test/api-test.ts",
     "test:worker": "npx tsx test/worker-test.ts",
+    "api": "npx tsx src/api/server.ts",
+    "api:dev": "npx tsx --watch src/api/server.ts",
     "worker": "npx tsx src/workers/render-worker.ts",
     "worker:dev": "npx tsx --watch src/workers/render-worker.ts"
   },

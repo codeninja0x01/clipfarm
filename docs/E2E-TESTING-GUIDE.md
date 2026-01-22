@@ -144,7 +144,10 @@ docker ps
 npm install
 
 # Start the API server
-npm run dev
+npm run api
+
+# Or use development mode with auto-reload:
+# npm run api:dev
 ```
 
 Expected output:
