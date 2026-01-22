@@ -11,17 +11,17 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 ## Current Position
 
 Phase: 3 of 4 (Job Queue & Workers)
-Plan: 2 of 3 in current phase
-Status: In progress
-Last activity: 2026-01-22 — Completed 03-02-PLAN.md
+Plan: 3 of 3 in current phase
+Status: Complete (verified)
+Last activity: 2026-01-22 — Completed Phase 3 (Job Queue & Workers) with 3/3 plans verified
 
-Progress: [█████████░░░░░] 64% (9 of 14 total plans complete)
+Progress: [██████████░░░░] 71% (10 of 14 total plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9
-- Average duration: 5.0 min
+- Total plans completed: 10
+- Average duration: 4.7 min
 - Total execution time: 0.8 hours
 
 **By Phase:**
@@ -30,11 +30,11 @@ Progress: [█████████░░░░░] 64% (9 of 14 total plans 
 |-------|-------|-------|----------|
 | 01-template-system | 4 | 25 min | 6.3 min |
 | 02-database-and-api | 3 | 15 min | 5.0 min |
-| 03-job-queue-&-workers | 2 | 5 min | 2.5 min |
+| 03-job-queue-&-workers | 3 | 7 min | 2.3 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-01 (6 min), 02-02 (4 min), 02-03 (5 min), 03-01 (3 min), 03-02 (2 min)
-- Trend: Improving (Phase 3 avg 2.5 min, fastest yet)
+- Last 5 plans: 02-02 (4 min), 02-03 (5 min), 03-01 (3 min), 03-02 (2 min), 03-03 (2 min)
+- Trend: Improving significantly (Phase 3 avg 2.3 min, fastest yet)
 
 *Updated after each plan completion*
 
@@ -78,6 +78,10 @@ Recent decisions affecting current work:
 - Template validation uses getCompositionId() from registry, throws on invalid template/version (03-02)
 - Render timeout configurable via RENDER_TIMEOUT_MS env var (default 5 minutes) (03-02)
 - Progress scaled: 10% bundle start, 20% composition select, 30-90% render, 100% complete (03-02)
+- Worker runs as separate process via npm script with tsx executor (03-03)
+- Graceful shutdown on SIGTERM/SIGINT closes worker then browser pool (03-03)
+- Worker concurrency configurable via WORKER_CONCURRENCY env var (default: 2) (03-03)
+- Worker:dev script includes --watch for hot-reload during development (03-03)
 
 ### Pending Todos
 
@@ -89,7 +93,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-22T01:47:06Z
-Stopped at: Completed 03-02-PLAN.md
+Last session: 2026-01-22T01:52:27Z
+Stopped at: Completed Phase 3 (Job Queue & Workers) - all 3 plans verified
 Resume file: None
-Next action: Execute 03-03 (Worker Process)
+Next action: Plan Phase 4 (File Storage & Output)
