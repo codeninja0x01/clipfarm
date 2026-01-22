@@ -125,6 +125,7 @@ export const sceneSchema = z.discriminatedUnion('type', [
 export const lessonVideoSchema = z.object({
   templateId: z.literal('lesson-video-16x9'),
   version: z.string().regex(/^\d+\.\d+\.\d+$/, 'Must be semver format'),
+  aspectRatio: z.enum(['16:9']).describe('Aspect ratio - this template only supports 16:9'),
   fps: z.number().int().positive().default(30),
 
   // Dynamic scenes array - n8n controls order and inclusion

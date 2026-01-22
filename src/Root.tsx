@@ -41,6 +41,7 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           templateId: 'lesson-video-16x9',
           version: TEMPLATE_VERSION,
+          aspectRatio: '16:9' as const,
           fps: 30,
           globalAudioVolume: 0.3,
           scenes: [
