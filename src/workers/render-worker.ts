@@ -4,6 +4,8 @@ import type { RenderJobData, RenderJobResult } from '../api/queue/types';
 import { executeRender } from './render-executor';
 import { classifyAndThrow } from './error-classifier';
 import { browserPool } from './browser-pool';
+import { sendWebhook } from './webhooks/sender';
+import { startCleanupJob, stopCleanupJob } from './jobs/cleanup-cron';
 
 /**
  * BullMQ worker process for render jobs.
@@ -33,9 +35,34 @@ const worker = new Worker<RenderJobData, RenderJobResult>(
     try {
       const result = await executeRender(job.data, job);
       console.log(`[Worker] Job ${job.id} completed in ${result.renderDurationMs}ms`);
+
+      // Send webhook on successful completion
+      if (job.data.webhookUrl) {
+        await sendWebhook(job.data.webhookUrl, {
+          jobId: job.id!,
+          status: 'completed',
+          videoUrl: result.outputUrl,
+        });
+      }
+
       return result;
     } catch (error) {
       console.error(`[Worker] Job ${job.id} failed:`, (error as Error).message);
+
+      // Send webhook on failure (don't let webhook failure prevent error classification)
+      if (job.data.webhookUrl) {
+        try {
+          await sendWebhook(job.data.webhookUrl, {
+            jobId: job.id!,
+            status: 'failed',
+            error: (error as Error).message,
+          });
+        } catch (webhookError) {
+          // Log but don't fail the job due to webhook issues
+          console.error('[Worker] Failed to send failure webhook:', (webhookError as Error).message);
+        }
+      }
+
       // Classify error and throw appropriately
       // This never returns - either throws UnrecoverableError or re-throws original
       classifyAndThrow(error as Error);
@@ -73,6 +100,10 @@ const shutdown = async (signal: string) => {
 
   console.log(`[Worker] Received ${signal}, shutting down gracefully...`);
 
+  // Stop cleanup job
+  stopCleanupJob();
+  console.log('[Worker] Cleanup job stopped');
+
   // Stop accepting new jobs, wait for current job to complete
   await worker.close();
   console.log('[Worker] Worker closed');
@@ -91,3 +122,7 @@ process.on('SIGINT', () => shutdown('SIGINT'));
 console.log('[Worker] Render worker started');
 console.log(`[Worker] Redis: ${connection.host}:${connection.port}`);
 console.log(`[Worker] Concurrency: ${process.env.WORKER_CONCURRENCY || '2'}`);
+
+// Start cleanup job
+startCleanupJob();
+console.log('[Worker] Cleanup job scheduled');
