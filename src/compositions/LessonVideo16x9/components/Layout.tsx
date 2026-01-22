@@ -1,8 +1,10 @@
 import React from 'react';
-import { AbsoluteFill } from 'remotion';
+import { AbsoluteFill, Video } from 'remotion';
+import { z } from 'zod';
+import { backgroundSchema } from '../../../shared/schemas';
 
 /**
- * Layout zones for Educational 16:9 template (1920x1080)
+ * Layout zones for LessonVideo 16:9 template (1920x1080)
  *
  * Template-owned positioning - layouts are NOT configurable via props.
  * All positioning is defined here with known pixel values.
@@ -35,6 +37,7 @@ export const TitleZone: React.FC<LayoutZoneProps> = ({
       alignItems: 'center',
       justifyContent: 'center',
       padding: '20px 80px',
+      zIndex: 10,
       ...style,
     }}
   >
@@ -63,6 +66,7 @@ export const ContentZone: React.FC<LayoutZoneProps> = ({
       alignItems: 'center',
       justifyContent: 'center',
       padding: '40px 120px',
+      zIndex: 10,
       ...style,
     }}
   >
@@ -91,12 +95,86 @@ export const CaptionZone: React.FC<LayoutZoneProps> = ({
       alignItems: 'center',
       justifyContent: 'center',
       padding: '20px 80px',
+      zIndex: 10,
       ...style,
     }}
   >
     {children}
   </div>
 );
+
+/**
+ * Scene Background Component
+ * Renders color, image, or video background based on background prop
+ */
+type BackgroundType = z.infer<typeof backgroundSchema>;
+
+interface SceneBackgroundProps {
+  background?: BackgroundType;
+}
+
+export const SceneBackground: React.FC<SceneBackgroundProps> = ({ background }) => {
+  if (!background) {
+    // Default background color
+    return (
+      <AbsoluteFill
+        style={{
+          backgroundColor: '#1a1a2e',
+          zIndex: 0,
+        }}
+      />
+    );
+  }
+
+  switch (background.type) {
+    case 'color':
+      return (
+        <AbsoluteFill
+          style={{
+            backgroundColor: background.value,
+            zIndex: 0,
+          }}
+        />
+      );
+
+    case 'image':
+      return (
+        <AbsoluteFill
+          style={{
+            zIndex: 0,
+          }}
+        >
+          <img
+            src={background.url}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+            }}
+          />
+        </AbsoluteFill>
+      );
+
+    case 'video':
+      return (
+        <AbsoluteFill
+          style={{
+            zIndex: 0,
+          }}
+        >
+          <Video
+            src={background.url}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+            }}
+            volume={background.volume ?? 0.5}
+          />
+        </AbsoluteFill>
+      );
+  }
+};
 
 /**
  * Layout wrapper - Provides the overall container

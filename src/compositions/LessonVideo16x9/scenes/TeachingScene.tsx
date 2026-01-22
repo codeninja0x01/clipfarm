@@ -1,6 +1,7 @@
 import React from 'react';
+import { AbsoluteFill, Sequence, useCurrentFrame, interpolate } from 'remotion';
 import { z } from 'zod';
-import { Sequence, useCurrentFrame, interpolate, spring } from 'remotion';
+import { teachingSceneSchema } from '../../../shared/schemas';
 import {
   TextBlock,
   ImageBlock,
@@ -8,76 +9,70 @@ import {
   AudioBlock,
   GifBlock,
   LottieBlock,
-  CaptionBlock,
-} from '../../shared/components';
-import { educationalSchema } from './schema';
-import {
-  LayoutWrapper,
-  TitleZone,
-  ContentZone,
-  CaptionZone,
-} from './components/Layout';
+} from '../../../shared/components';
+import { SceneBackground, TitleZone, ContentZone } from '../components/Layout';
 
-type Educational16x9Props = z.infer<typeof educationalSchema>;
+type TeachingSceneType = z.infer<typeof teachingSceneSchema>;
+
+interface TeachingSceneProps {
+  scene: TeachingSceneType;
+  fps: number;
+}
 
 /**
- * Educational 16:9 Template (1920x1080)
+ * Teaching Scene Component
  *
- * Horizontal educational video template with template-owned layout and animations.
- * Accepts content via editing instructions, positions and animates content blocks.
- *
- * Template version: 1.0.0
+ * Displays topic heading and educational content blocks.
+ * Used for main teaching sections with text, images, videos, etc.
  */
-export const Educational16x9: React.FC<Educational16x9Props> = (props) => {
+export const TeachingScene: React.FC<TeachingSceneProps> = ({ scene, fps }) => {
   const frame = useCurrentFrame();
-  const { fps } = props;
 
-  // Template-owned animations
-  const titleOpacity = interpolate(frame, [0, 30], [0, 1], {
+  // Topic heading animation: slide in from top
+  const topicY = interpolate(frame, [0, 20], [-50, 0], {
     extrapolateRight: 'clamp',
   });
 
-  const contentScale = spring({
-    frame: frame - 15, // Slight delay after title
-    fps,
-    config: { stiffness: 100, damping: 10 },
+  const topicOpacity = interpolate(frame, [0, 20], [0, 1], {
+    extrapolateRight: 'clamp',
+  });
+
+  // Content animation: delayed fade in
+  const contentOpacity = interpolate(frame, [15, 35], [0, 1], {
+    extrapolateRight: 'clamp',
   });
 
   return (
-    <LayoutWrapper>
-      {/* Title section - top zone */}
+    <AbsoluteFill>
+      {/* Scene background */}
+      <SceneBackground background={scene.background} />
+
+      {/* Topic heading */}
       <TitleZone>
-        {props.textBlocks
-          .filter((block) => block.enabled !== false && block.id === 'title')
-          .map((block) => (
-            <Sequence
-              key={block.id}
-              from={block.startFrame || 0}
-              durationInFrames={block.durationFrames}
-            >
-              <TextBlock
-                {...block}
-                style={{
-                  fontSize: 64,
-                  fontWeight: 'bold',
-                  color: '#ffffff',
-                  textAlign: 'center',
-                  opacity: titleOpacity,
-                }}
-              />
-            </Sequence>
-          ))}
+        <div
+          style={{
+            fontSize: 56,
+            fontWeight: 'bold',
+            color: '#ffffff',
+            textAlign: 'center',
+            transform: `translateY(${topicY}px)`,
+            opacity: topicOpacity,
+            textShadow: '0 2px 8px rgba(0, 0, 0, 0.3)',
+          }}
+        >
+          {scene.topic}
+        </div>
       </TitleZone>
 
-      {/* Main content - center zone */}
+      {/* Content blocks */}
       <ContentZone
         style={{
-          transform: `scale(${contentScale})`,
+          opacity: contentOpacity,
         }}
       >
-        {/* Text blocks (non-title) */}
-        {props.textBlocks
-          .filter((block) => block.enabled !== false && block.id !== 'title')
+        {/* Text blocks */}
+        {scene.textBlocks
+          .filter((block) => block.enabled !== false)
           .map((block) => (
             <Sequence
               key={block.id}
@@ -97,7 +92,7 @@ export const Educational16x9: React.FC<Educational16x9Props> = (props) => {
           ))}
 
         {/* Image blocks */}
-        {props.imageBlocks
+        {scene.imageBlocks
           .filter((block) => block.enabled !== false)
           .map((block) => (
             <Sequence
@@ -117,7 +112,7 @@ export const Educational16x9: React.FC<Educational16x9Props> = (props) => {
           ))}
 
         {/* Video blocks */}
-        {props.videoBlocks
+        {scene.videoBlocks
           .filter((block) => block.enabled !== false)
           .map((block) => (
             <Sequence
@@ -137,7 +132,7 @@ export const Educational16x9: React.FC<Educational16x9Props> = (props) => {
           ))}
 
         {/* GIF blocks */}
-        {props.gifBlocks
+        {scene.gifBlocks
           .filter((block) => block.enabled !== false)
           .map((block) => (
             <Sequence
@@ -156,7 +151,7 @@ export const Educational16x9: React.FC<Educational16x9Props> = (props) => {
           ))}
 
         {/* Lottie blocks */}
-        {props.lottieBlocks
+        {scene.lottieBlocks
           .filter((block) => block.enabled !== false)
           .map((block) => (
             <Sequence
@@ -176,7 +171,7 @@ export const Educational16x9: React.FC<Educational16x9Props> = (props) => {
       </ContentZone>
 
       {/* Audio blocks - invisible but present */}
-      {props.audioBlocks
+      {scene.audioBlocks
         .filter((block) => block.enabled !== false)
         .map((block) => (
           <Sequence
@@ -187,25 +182,6 @@ export const Educational16x9: React.FC<Educational16x9Props> = (props) => {
             <AudioBlock {...block} />
           </Sequence>
         ))}
-
-      {/* Caption zone - bottom */}
-      <CaptionZone>
-        {props.captionBlock && props.captionBlock.enabled !== false && (
-          <Sequence from={props.captionBlock.startFrame || 0}>
-            <CaptionBlock
-              {...props.captionBlock}
-              style={{
-                fontSize: 32,
-                color: '#ffffff',
-                backgroundColor: 'rgba(0, 0, 0, 0.7)',
-                padding: '10px 20px',
-                borderRadius: 8,
-                textAlign: 'center',
-              }}
-            />
-          </Sequence>
-        )}
-      </CaptionZone>
-    </LayoutWrapper>
+    </AbsoluteFill>
   );
 };
