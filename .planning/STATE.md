@@ -13,7 +13,7 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 Phase: 4 of 4 (Storage & Webhooks)
 Plan: 3 of 3 in current phase
 Status: Phase complete
-Last activity: 2026-01-22 — Completed quick task 004: Refactor to Template-Specific Scene Schemas
+Last activity: 2026-01-22 — Completed quick task 005: Restore LessonVideo16x9 and Delete Educational Templates
 
 Progress: [██████████████] 100% (14 of 14 total plans complete)
 
@@ -105,7 +105,10 @@ Recent decisions affecting current work:
 - Schema registry separation: registry.ts (Remotion routing), schema-registry.ts (API validation) (quick-004)
 - Templates register their validation schemas via registerTemplateSchema() for template-specific validation (quick-004)
 - Shared schemas contain only reusable content blocks, not template-specific structures (quick-004)
-- LessonVideo16x9 template removed - scene-based architecture deferred to future templates with proper registry pattern (quick-004)
+- LessonVideo16x9 template restored with scene-based architecture using discriminated unions (quick-005)
+- Scene schemas (intro, teaching, quiz, answer, outro, example, transition) restored to shared/schemas.ts for scene-based templates (quick-005)
+- Educational16x9 and Educational9x16 templates removed in favor of LessonVideo16x9 (quick-005)
+- Scene duration specified in durationFrames to match template implementation (quick-005)
 
 ### Pending Todos
 
@@ -117,8 +120,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-22T06:47:43Z
-Stopped at: Completed quick task 004 (Refactor to Template-Specific Scene Schemas)
+Last session: 2026-01-22T06:58:25Z
+Stopped at: Completed quick task 005 (Restore LessonVideo16x9 and Delete Educational Templates)
 Resume file: None
 Next action: Production deployment or v2 planning
 
@@ -132,3 +135,4 @@ Quick tasks are standalone improvements outside planned phases:
 | 002 | Dynamic Scene-Level Editing | ✓ DONE | 2026-01-22 |
 | 003 | API Schema Support for Scene-Based Templates | ✓ DONE | 2026-01-22 |
 | 004 | Refactor to Template-Specific Scene Schemas | ✓ DONE | 2026-01-22 |
+| 005 | Restore LessonVideo16x9 and Delete Educational Templates | ✓ DONE | 2026-01-22 |
