@@ -13,7 +13,7 @@ ClipFarm delivers automated video rendering through four foundational phases: bu
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Template System** - Versioned templates with multi-format rendering and content block composition
-- [ ] **Phase 2: Database & API** - HTTP interface with schema validation and job persistence
+- [x] **Phase 2: Database & API** - HTTP interface with schema validation and job persistence
 - [ ] **Phase 3: Job Queue & Workers** - Asynchronous rendering with BullMQ and Remotion workers
 - [ ] **Phase 4: Storage & Webhooks** - S3 upload and callback delivery to orchestrators
 
@@ -58,9 +58,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Infrastructure setup (BullMQ, Redis, dependencies)
-- [ ] 02-02-PLAN.md — Render API endpoint with extended validation
-- [ ] 02-03-PLAN.md — Job status query endpoint
+- [x] 02-01-PLAN.md — Infrastructure setup (BullMQ, Redis, dependencies)
+- [x] 02-02-PLAN.md — Render API endpoint with extended validation
+- [x] 02-03-PLAN.md — Job status query endpoint
 
 ### Phase 3: Job Queue & Workers
 **Goal**: Render jobs process asynchronously with retry logic and state tracking
@@ -108,10 +108,10 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Template System | 4/4 | Complete | 2026-01-21 |
-| 2. Database & API | 0/3 | Planned | - |
+| 2. Database & API | 3/3 | Complete | 2026-01-22 |
 | 3. Job Queue & Workers | 0/TBD | Not started | - |
 | 4. Storage & Webhooks | 0/TBD | Not started | - |
 
 ---
 *Roadmap created: 2026-01-21*
-*Last updated: 2026-01-21 after Phase 2 planning*
+*Last updated: 2026-01-22 after Phase 2 execution*

@@ -7,10 +7,10 @@
 
 ### API — HTTP Interface
 
-- [ ] **API-01**: System accepts render requests via HTTP POST endpoint
-- [ ] **API-02**: System provides job status query endpoint (GET by job ID)
-- [ ] **API-03**: System returns job ID immediately upon successful request enqueue
-- [ ] **API-04**: System rejects requests with 400 error when schema validation fails
+- [x] **API-01**: System accepts render requests via HTTP POST endpoint
+- [x] **API-02**: System provides job status query endpoint (GET by job ID)
+- [x] **API-03**: System returns job ID immediately upon successful request enqueue
+- [x] **API-04**: System rejects requests with 400 error when schema validation fails
 
 ### Queue — Async Processing
 
@@ -66,11 +66,11 @@
 
 ### Validation — Input Safety
 
-- [ ] **VALID-01**: System validates all render requests against schema before enqueue
-- [ ] **VALID-02**: System validates template version exists and is not deprecated
-- [ ] **VALID-03**: System enforces media duration limits to prevent resource exhaustion
-- [ ] **VALID-04**: System validates aspect ratio compatibility per template
-- [ ] **VALID-05**: System rejects contradictory editing instructions with clear error messages
+- [x] **VALID-01**: System validates all render requests against schema before enqueue
+- [x] **VALID-02**: System validates template version exists and is not deprecated
+- [x] **VALID-03**: System enforces media duration limits to prevent resource exhaustion
+- [x] **VALID-04**: System validates aspect ratio compatibility per template
+- [x] **VALID-05**: System rejects contradictory editing instructions with clear error messages
 
 ### Reliability — Error Handling
 
