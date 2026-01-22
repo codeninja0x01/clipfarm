@@ -2,10 +2,12 @@
 import { bundle } from '@remotion/bundler';
 import { selectComposition, renderMedia } from '@remotion/renderer';
 import type { Job } from 'bullmq';
+import fs from 'fs/promises';
 import { browserPool } from './browser-pool';
 import type { EditingInstruction } from '../shared/types';
 import type { RenderJobData, RenderJobResult } from '../api/queue/types';
 import { getCompositionId } from '../shared/registry';
+import { uploadVideo } from './storage/uploader';
 
 /**
  * Constants for Remotion rendering configuration.
@@ -82,11 +84,34 @@ export async function executeRender(
     },
   });
 
-  // Step 7: Update to 100% and return result
+  // Step 7: Upload to GCS and cleanup temp file
+  let videoUrl: string;
+  try {
+    // Upload rendered video to GCS
+    videoUrl = await uploadVideo(
+      outputPath,
+      job.id!,
+      instruction.templateId,
+      instruction.version
+    );
+
+    console.log(`[Executor] Video uploaded to GCS: ${videoUrl}`);
+  } finally {
+    // Always cleanup temp file, even if upload fails
+    try {
+      await fs.unlink(outputPath);
+      console.log(`[Executor] Cleaned up temp file: ${outputPath}`);
+    } catch (unlinkError) {
+      console.error(`[Executor] Failed to delete temp file ${outputPath}:`, (unlinkError as Error).message);
+      // Don't throw - upload already succeeded or error will propagate
+    }
+  }
+
+  // Step 8: Update to 100% and return result
   await job.updateProgress(100);
 
   return {
-    outputUrl: outputPath, // Local path for now, Phase 4 adds S3 URL
+    outputUrl: videoUrl, // GCS public URL
     renderDurationMs: Date.now() - startTime,
     completedAt: new Date().toISOString(),
   };
