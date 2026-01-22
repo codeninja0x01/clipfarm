@@ -24,14 +24,9 @@ export interface TemplateVersion {
  */
 export const templateRegistry: TemplateVersion[] = [
   {
-    templateId: 'educational-16x9',
+    templateId: 'lesson-video-16x9',
     version: '1.0.0',
-    compositionId: 'educational-16x9-v1-0-0',
-  },
-  {
-    templateId: 'educational-9x16',
-    version: '1.0.0',
-    compositionId: 'educational-9x16-v1-0-0',
+    compositionId: 'lesson-video-16x9-v1-0-0',
   },
 ];
 

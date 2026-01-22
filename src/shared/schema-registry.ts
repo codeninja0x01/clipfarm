@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { editingInstructionSchema } from './schemas';
+import { lessonVideoSchema } from '../compositions/LessonVideo16x9/schema';
 
 /**
  * Template Schema Registry
@@ -64,7 +64,5 @@ export function getRegisteredTemplateIds(): string[] {
 // REGISTER BUILT-IN TEMPLATES
 // ============================================================================
 
-// Educational templates use the shared editingInstructionSchema
-// Both 16:9 and 9:16 accept the same schema - only layout differs
-registerTemplateSchema('educational-16x9', editingInstructionSchema);
-registerTemplateSchema('educational-9x16', editingInstructionSchema);
+// LessonVideo16x9 template uses scene-based schema
+registerTemplateSchema('lesson-video-16x9', lessonVideoSchema);
