@@ -180,6 +180,16 @@ export const editingInstructionSchema = z
 export const unifiedEditingInstructionSchema = editingInstructionSchema;
 
 /**
+ * Permissive schema for route-level validation.
+ * Only validates templateId and version exist - full validation
+ * happens in validateRenderRequest() using template-specific schemas.
+ */
+export const renderRequestSchema = z.object({
+  templateId: z.string().describe('Template identifier'),
+  version: z.string().regex(/^\d+\.\d+\.\d+$/, 'Must be semver format'),
+}).passthrough();
+
+/**
  * Validation helper with descriptive error messages
  */
 export function validateEditingInstruction(input: unknown): {
