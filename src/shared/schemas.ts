@@ -116,18 +116,6 @@ export const lottieBlockSchema = z
   })
   .strict();
 
-/**
- * CONTENT-07: Caption Block Schema
- * For subtitle/caption files (SRT/VTT format)
- */
-export const captionBlockSchema = z
-  .object({
-    id: z.string().describe('Semantic identifier'),
-    srtUrl: z.string().url().describe('URL to SRT/VTT subtitle file'),
-    enabled: z.boolean().default(true),
-    startFrame: z.number().int().nonnegative().optional(),
-  })
-  .strict();
 
 /**
  * CONTENT-08: Caption Style Schema
@@ -170,8 +158,8 @@ export const captionPositionSchema = z
   .strict();
 
 /**
- * CONTENT-11: Global Caption Schema
- * Enhanced caption schema with styling, animations, and positioning
+ * CONTENT-07: Global Caption Schema
+ * Primary caption schema with styling, animations, and positioning
  * Supports both inline SRT content and URL fetching
  */
 export const globalCaptionSchema = z
@@ -221,7 +209,7 @@ export const editingInstructionSchema = z
     audioBlocks: z.array(audioBlockSchema).default([]),
     gifBlocks: z.array(gifBlockSchema).default([]),
     lottieBlocks: z.array(lottieBlockSchema).default([]),
-    captionBlock: captionBlockSchema.optional(),
+    captions: globalCaptionSchema.optional(),
     metadata: z
       .record(z.unknown())
       .optional()

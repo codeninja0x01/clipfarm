@@ -6,7 +6,6 @@ import {
   audioBlockSchema,
   gifBlockSchema,
   lottieBlockSchema,
-  captionBlockSchema,
   globalCaptionSchema,
   captionStyleSchema,
   captionAnimationSchema,
@@ -26,9 +25,8 @@ export type VideoBlock = z.infer<typeof videoBlockSchema>;
 export type AudioBlock = z.infer<typeof audioBlockSchema>;
 export type GifBlock = z.infer<typeof gifBlockSchema>;
 export type LottieBlock = z.infer<typeof lottieBlockSchema>;
-export type CaptionBlock = z.infer<typeof captionBlockSchema>;
 
-// Global caption types (enhanced with styling and animations)
+// Caption types with styling and animations
 export type GlobalCaption = z.infer<typeof globalCaptionSchema>;
 export type CaptionStyle = z.infer<typeof captionStyleSchema>;
 export type CaptionAnimation = z.infer<typeof captionAnimationSchema>;
