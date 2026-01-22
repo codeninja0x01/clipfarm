@@ -1,4 +1,5 @@
 // src/api/server.ts
+import 'dotenv/config';
 import Fastify, { FastifyInstance } from 'fastify';
 import {
   serializerCompiler,

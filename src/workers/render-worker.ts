@@ -1,4 +1,5 @@
 // src/workers/render-worker.ts
+import 'dotenv/config';
 import { Worker } from 'bullmq';
 import type { RenderJobData, RenderJobResult } from '../api/queue/types';
 import { executeRender } from './render-executor';
