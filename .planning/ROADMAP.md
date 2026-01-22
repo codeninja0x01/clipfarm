@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Template System** - Versioned templates with multi-format rendering and content block composition
 - [x] **Phase 2: Database & API** - HTTP interface with schema validation and job persistence
 - [x] **Phase 3: Job Queue & Workers** - Asynchronous rendering with BullMQ and Remotion workers
-- [ ] **Phase 4: Storage & Webhooks** - GCS upload and callback delivery to orchestrators
+- [x] **Phase 4: Storage & Webhooks** - GCS upload and callback delivery to orchestrators
 
 ## Phase Details
 
@@ -101,9 +101,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — GCS storage module with public URL generation
-- [ ] 04-02-PLAN.md — Webhook delivery module with retry and failure tracking
-- [ ] 04-03-PLAN.md — Worker integration, cleanup cron, and end-to-end verification
+- [x] 04-01-PLAN.md — GCS storage module with public URL generation
+- [x] 04-02-PLAN.md — Webhook delivery module with retry and failure tracking
+- [x] 04-03-PLAN.md — Worker integration, cleanup cron, and end-to-end verification
 
 ## Progress
 
@@ -115,8 +115,8 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Template System | 4/4 | Complete | 2026-01-21 |
 | 2. Database & API | 3/3 | Complete | 2026-01-22 |
 | 3. Job Queue & Workers | 4/4 | Complete | 2026-01-22 |
-| 4. Storage & Webhooks | 0/3 | Planned | - |
+| 4. Storage & Webhooks | 3/3 | Complete | 2026-01-22 |
 
 ---
 *Roadmap created: 2026-01-21*
-*Last updated: 2026-01-22 (Phase 4 planned)*
+*Last updated: 2026-01-22 (Phase 4 complete)*
