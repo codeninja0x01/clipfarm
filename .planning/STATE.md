@@ -13,7 +13,7 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 Phase: 4 of 4 (Storage & Webhooks)
 Plan: 3 of 3 in current phase
 Status: Phase complete
-Last activity: 2026-01-22 — Completed quick task 003: API Schema Support for Scene-Based Templates
+Last activity: 2026-01-22 — Completed quick task 004: Refactor to Template-Specific Scene Schemas
 
 Progress: [██████████████] 100% (14 of 14 total plans complete)
 
@@ -101,13 +101,11 @@ Recent decisions affecting current work:
 - Temp files deleted in try-finally block after upload to ensure cleanup even on upload failure (04-03)
 - Webhook failures don't block job error classification - job outcome determined by render/upload success (04-03)
 - Cleanup job lifecycle managed via startCleanupJob/stopCleanupJob tied to worker startup/shutdown (04-03)
-- Scene-based composition uses discriminated union for type-safe scene rendering with exhaustiveness checking (quick-002)
-- Per-scene backgrounds (color, image, video) enable visual variety for multi-section educational content (quick-002)
-- Dynamic duration calculation from scenes array allows n8n to control video length by adding/removing scenes (quick-002)
-- Union schema (z.union) combines block-based and scene-based formats without breaking changes (quick-003)
-- Type guard pattern (isSceneBasedInstruction) enables type-safe runtime format detection (quick-003)
-- Scene-based validation checks duration limits at both scene and block levels (quick-003)
-- Aspect ratio validation for scene-based templates enforces template-specific requirements (quick-003)
+- Template-specific schema registry maps templateId to validation schema for scalable template validation (quick-004)
+- Schema registry separation: registry.ts (Remotion routing), schema-registry.ts (API validation) (quick-004)
+- Templates register their validation schemas via registerTemplateSchema() for template-specific validation (quick-004)
+- Shared schemas contain only reusable content blocks, not template-specific structures (quick-004)
+- LessonVideo16x9 template removed - scene-based architecture deferred to future templates with proper registry pattern (quick-004)
 
 ### Pending Todos
 
@@ -119,8 +117,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-22T06:17:35Z
-Stopped at: Completed quick task 003 (API Schema Support for Scene-Based Templates)
+Last session: 2026-01-22T06:47:43Z
+Stopped at: Completed quick task 004 (Refactor to Template-Specific Scene Schemas)
 Resume file: None
 Next action: Production deployment or v2 planning
 
@@ -133,3 +131,4 @@ Quick tasks are standalone improvements outside planned phases:
 | 001 | E2E Testing Guide | ✓ DONE | 2026-01-22 |
 | 002 | Dynamic Scene-Level Editing | ✓ DONE | 2026-01-22 |
 | 003 | API Schema Support for Scene-Based Templates | ✓ DONE | 2026-01-22 |
+| 004 | Refactor to Template-Specific Scene Schemas | ✓ DONE | 2026-01-22 |
