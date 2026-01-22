@@ -17,6 +17,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@google-cloud/storage": "^7.18.0",
     "@remotion/bundler": "4.0.406",
     "@remotion/captions": "4.0.406",
     "@remotion/cli": "4.0.406",
@@ -26,6 +27,8 @@
     "@remotion/lottie": "4.0.406",
     "@remotion/renderer": "4.0.406",
     "@remotion/zod-types": "4.0.406",
+    "axios": "^1.13.2",
+    "axios-retry": "^4.5.0",
     "bullmq": "^5.66.6",
     "fastify": "^4.29.1",
     "fastify-type-provider-zod": "^1.0.0",
