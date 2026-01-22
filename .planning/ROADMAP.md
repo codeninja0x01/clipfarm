@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Template System** - Versioned templates with multi-format rendering and content block composition
 - [x] **Phase 2: Database & API** - HTTP interface with schema validation and job persistence
-- [ ] **Phase 3: Job Queue & Workers** - Asynchronous rendering with BullMQ and Remotion workers
+- [x] **Phase 3: Job Queue & Workers** - Asynchronous rendering with BullMQ and Remotion workers
 - [ ] **Phase 4: Storage & Webhooks** - S3 upload and callback delivery to orchestrators
 
 ## Phase Details
@@ -79,10 +79,10 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — Worker infrastructure (browser pool, error classification)
-- [ ] 03-02-PLAN.md — Render executor with Remotion integration
-- [ ] 03-03-PLAN.md — Worker process entry point with graceful shutdown
-- [ ] 03-04-PLAN.md — Worker integration testing and verification
+- [x] 03-01-PLAN.md — Worker infrastructure (browser pool, error classification)
+- [x] 03-02-PLAN.md — Render executor with Remotion integration
+- [x] 03-03-PLAN.md — Worker process entry point with graceful shutdown
+- [x] 03-04-PLAN.md — Worker integration testing and verification
 
 ### Phase 4: Storage & Webhooks
 **Goal**: Rendered videos persist in storage and completion callbacks deliver to orchestrators
@@ -112,9 +112,9 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Template System | 4/4 | Complete | 2026-01-21 |
 | 2. Database & API | 3/3 | Complete | 2026-01-22 |
-| 3. Job Queue & Workers | 0/4 | Planned | - |
+| 3. Job Queue & Workers | 4/4 | Complete | 2026-01-22 |
 | 4. Storage & Webhooks | 0/TBD | Not started | - |
 
 ---
 *Roadmap created: 2026-01-21*
-*Last updated: 2026-01-22 (moved WORKER-02, RELIABLE-03 to Phase 4)*
+*Last updated: 2026-01-22 (Phase 3 complete)*
