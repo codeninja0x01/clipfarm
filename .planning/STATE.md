@@ -13,7 +13,7 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 Phase: 4 of 4 (Storage & Webhooks)
 Plan: 3 of 3 in current phase
 Status: Phase complete
-Last activity: 2026-01-22 — Completed quick task 002: Dynamic Scene-Level Editing
+Last activity: 2026-01-22 — Completed quick task 003: API Schema Support for Scene-Based Templates
 
 Progress: [██████████████] 100% (14 of 14 total plans complete)
 
@@ -104,6 +104,10 @@ Recent decisions affecting current work:
 - Scene-based composition uses discriminated union for type-safe scene rendering with exhaustiveness checking (quick-002)
 - Per-scene backgrounds (color, image, video) enable visual variety for multi-section educational content (quick-002)
 - Dynamic duration calculation from scenes array allows n8n to control video length by adding/removing scenes (quick-002)
+- Union schema (z.union) combines block-based and scene-based formats without breaking changes (quick-003)
+- Type guard pattern (isSceneBasedInstruction) enables type-safe runtime format detection (quick-003)
+- Scene-based validation checks duration limits at both scene and block levels (quick-003)
+- Aspect ratio validation for scene-based templates enforces template-specific requirements (quick-003)
 
 ### Pending Todos
 
@@ -115,8 +119,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-22T05:59:54Z
-Stopped at: Completed quick task 002 (Dynamic Scene-Level Editing)
+Last session: 2026-01-22T06:17:35Z
+Stopped at: Completed quick task 003 (API Schema Support for Scene-Based Templates)
 Resume file: None
 Next action: Production deployment or v2 planning
 
@@ -128,4 +132,4 @@ Quick tasks are standalone improvements outside planned phases:
 |----|------|--------|-----------|
 | 001 | E2E Testing Guide | ✓ DONE | 2026-01-22 |
 | 002 | Dynamic Scene-Level Editing | ✓ DONE | 2026-01-22 |
-| 002 | Dynamic Scene-Level Editing | ✓ DONE | 2026-01-22 |
+| 003 | API Schema Support for Scene-Based Templates | ✓ DONE | 2026-01-22 |
