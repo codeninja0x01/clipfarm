@@ -8,9 +8,7 @@ import {
   lottieBlockSchema,
   captionBlockSchema,
   editingInstructionSchema,
-  sceneBasedEditingInstructionSchema,
   unifiedEditingInstructionSchema,
-  sceneSchema,
 } from './schemas';
 
 /**
@@ -26,23 +24,8 @@ export type GifBlock = z.infer<typeof gifBlockSchema>;
 export type LottieBlock = z.infer<typeof lottieBlockSchema>;
 export type CaptionBlock = z.infer<typeof captionBlockSchema>;
 
-// Block-based editing instruction (legacy educational templates)
+// Block-based editing instruction (educational templates)
 export type EditingInstruction = z.infer<typeof editingInstructionSchema>;
 
-// Scene-based editing instruction (lesson video templates)
-export type SceneBasedEditingInstruction = z.infer<typeof sceneBasedEditingInstructionSchema>;
-
-// Scene type
-export type Scene = z.infer<typeof sceneSchema>;
-
-// Unified type that accepts both formats
+// Unified type (currently same as EditingInstruction)
 export type UnifiedEditingInstruction = z.infer<typeof unifiedEditingInstructionSchema>;
-
-/**
- * Type guard to check if an editing instruction is scene-based
- */
-export function isSceneBasedInstruction(
-  instruction: UnifiedEditingInstruction
-): instruction is SceneBasedEditingInstruction {
-  return 'scenes' in instruction;
-}

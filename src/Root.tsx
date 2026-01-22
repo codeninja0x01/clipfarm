@@ -2,12 +2,9 @@ import React from 'react';
 import { Composition } from 'remotion';
 import { Educational16x9 } from './compositions/Educational16x9';
 import { Educational9x16 } from './compositions/Educational9x16';
-import { LessonVideo16x9 } from './compositions/LessonVideo16x9';
 import { educationalSchema } from './compositions/Educational16x9/schema';
-import { lessonVideoSchema } from './compositions/LessonVideo16x9/schema';
 import { calculateMetadata as calc16x9 } from './compositions/Educational16x9/metadata';
 import { calculateMetadata as calc9x16 } from './compositions/Educational9x16/metadata';
-import { calculateMetadata as calcLesson16x9 } from './compositions/LessonVideo16x9/metadata';
 
 /**
  * Remotion Root - Template Registry
@@ -88,53 +85,6 @@ export const RemotionRoot: React.FC = () => {
           gifBlocks: [],
           lottieBlocks: [],
           captionBlock: undefined,
-        }}
-      />
-      <Composition
-        id={`lesson-video-16x9-v${TEMPLATE_VERSION_ID}`}
-        component={LessonVideo16x9}
-        durationInFrames={300}
-        fps={30}
-        width={1920}
-        height={1080}
-        schema={lessonVideoSchema}
-        calculateMetadata={calcLesson16x9}
-        defaultProps={{
-          templateId: 'lesson-video-16x9',
-          version: TEMPLATE_VERSION,
-          fps: 30,
-          globalAudioVolume: 0.3,
-          scenes: [
-            {
-              id: 'intro-1',
-              type: 'intro',
-              enabled: true,
-              durationFrames: 150,
-              title: 'Sample Lesson Video',
-              subtitle: 'Scene-Based Composition',
-              background: { type: 'color', value: '#1a1a2e' },
-              textBlocks: [],
-              imageBlocks: [],
-              videoBlocks: [],
-              audioBlocks: [],
-              gifBlocks: [],
-              lottieBlocks: [],
-            },
-            {
-              id: 'teaching-1',
-              type: 'teaching',
-              enabled: true,
-              durationFrames: 150,
-              topic: 'Dynamic Scene Editing',
-              background: { type: 'color', value: '#2c3e50' },
-              textBlocks: [],
-              imageBlocks: [],
-              videoBlocks: [],
-              audioBlocks: [],
-              gifBlocks: [],
-              lottieBlocks: [],
-            },
-          ],
         }}
       />
     </>
