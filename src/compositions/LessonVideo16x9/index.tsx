@@ -110,20 +110,42 @@ export const LessonVideo16x9: React.FC<LessonVideo16x9Props> = (props) => {
         />
       )}
 
-      {/* Global captions - displayed across all scenes */}
-      {props.captionBlock && props.captionBlock.enabled !== false && (
-        <Sequence from={props.captionBlock.startFrame || 0}>
-          <CaptionZone>
+      {/* Global captions with styling - displayed across all scenes */}
+      {props.captions && props.captions.enabled !== false && (
+        <Sequence from={props.captions.startFrame || 0}>
+          <CaptionZone
+            style={{
+              // Apply position.yOffset if provided
+              ...(props.captions.position?.position === 'top' && {
+                top: props.captions.position?.yOffset ?? 80,
+                bottom: 'auto',
+                height: 'auto',
+              }),
+              ...(props.captions.position?.position === 'center' && {
+                top: '50%',
+                transform: 'translateY(-50%)',
+                bottom: 'auto',
+                height: 'auto',
+              }),
+              ...(props.captions.position?.position === 'bottom' && {
+                bottom: props.captions.position?.yOffset ?? 80,
+                top: 'auto',
+                height: 'auto',
+              }),
+              // Apply horizontal padding
+              ...(props.captions.position && {
+                padding: `20px ${props.captions.position?.xPadding ?? 80}px`,
+              }),
+            }}
+          >
             <CaptionBlock
-              {...props.captionBlock}
-              style={{
-                fontSize: 32,
-                color: '#ffffff',
-                backgroundColor: 'rgba(0, 0, 0, 0.7)',
-                padding: '10px 20px',
-                borderRadius: 8,
-                textAlign: 'center',
-              }}
+              content={props.captions.content}
+              url={props.captions.url}
+              format={props.captions.format}
+              enabled={props.captions.enabled}
+              startFrame={0}
+              style={props.captions.style}
+              animation={props.captions.animation}
             />
           </CaptionZone>
         </Sequence>

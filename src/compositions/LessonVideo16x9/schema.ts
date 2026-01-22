@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import {
-  captionBlockSchema,
+  globalCaptionSchema,
   textBlockSchema,
   imageBlockSchema,
   videoBlockSchema,
@@ -135,8 +135,8 @@ export const lessonVideoSchema = z.object({
   globalAudioUrl: z.string().url().optional().describe('Background audio for entire video'),
   globalAudioVolume: z.number().min(0).max(1).default(0.3),
 
-  // Global captions
-  captionBlock: captionBlockSchema.optional(),
+  // Global captions with styling and animations
+  captions: globalCaptionSchema.optional().describe('Global captions with customizable styling'),
 
   // Webhook and metadata
   webhookUrl: z.string().url().optional(),
