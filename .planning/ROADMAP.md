@@ -2,7 +2,7 @@
 
 ## Overview
 
-ClipFarm delivers automated video rendering through four foundational phases: build a versioned template system that composes multi-format videos from declarative instructions, create a validated HTTP API for job submission, implement asynchronous job processing with Remotion workers, and complete the pipeline with S3 storage and webhook callbacks to n8n. This roadmap builds from template foundation through full async workflow delivery.
+ClipFarm delivers automated video rendering through four foundational phases: build a versioned template system that composes multi-format videos from declarative instructions, create a validated HTTP API for job submission, implement asynchronous job processing with Remotion workers, and complete the pipeline with GCS storage and webhook callbacks to n8n. This roadmap builds from template foundation through full async workflow delivery.
 
 ## Phases
 
@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Template System** - Versioned templates with multi-format rendering and content block composition
 - [x] **Phase 2: Database & API** - HTTP interface with schema validation and job persistence
 - [x] **Phase 3: Job Queue & Workers** - Asynchronous rendering with BullMQ and Remotion workers
-- [ ] **Phase 4: Storage & Webhooks** - S3 upload and callback delivery to orchestrators
+- [ ] **Phase 4: Storage & Webhooks** - GCS upload and callback delivery to orchestrators
 
 ## Phase Details
 
@@ -85,36 +85,38 @@ Plans:
 - [x] 03-04-PLAN.md — Worker integration testing and verification
 
 ### Phase 4: Storage & Webhooks
-**Goal**: Rendered videos persist in storage and completion callbacks deliver to orchestrators
+**Goal**: Rendered videos persist in GCS storage and completion callbacks deliver to orchestrators
 
 **Depends on**: Phase 3
 
 **Requirements**: STORAGE-01, STORAGE-02, STORAGE-03, WEBHOOK-01, WEBHOOK-02, WEBHOOK-03, WEBHOOK-04, WORKER-02, RELIABLE-03
 
 **Success Criteria** (what must be TRUE):
-  1. Completed videos upload to S3-compatible storage with accessible URLs
+  1. Completed videos upload to GCS with accessible public URLs
   2. Temporary render files clean up automatically after successful upload
   3. Webhook callbacks deliver to provided URL with job result (success/failure)
   4. Failed webhook deliveries retry with exponential backoff
   5. Webhook failure state persists for observability
 
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] (Plans will be added during phase planning)
+- [ ] 04-01-PLAN.md — GCS storage module with public URL generation
+- [ ] 04-02-PLAN.md — Webhook delivery module with retry and failure tracking
+- [ ] 04-03-PLAN.md — Worker integration, cleanup cron, and end-to-end verification
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Template System | 4/4 | Complete | 2026-01-21 |
 | 2. Database & API | 3/3 | Complete | 2026-01-22 |
 | 3. Job Queue & Workers | 4/4 | Complete | 2026-01-22 |
-| 4. Storage & Webhooks | 0/TBD | Not started | - |
+| 4. Storage & Webhooks | 0/3 | Planned | - |
 
 ---
 *Roadmap created: 2026-01-21*
-*Last updated: 2026-01-22 (Phase 3 complete)*
+*Last updated: 2026-01-22 (Phase 4 planned)*
