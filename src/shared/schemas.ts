@@ -175,17 +175,18 @@ export const editingInstructionSchema = z
 
 /**
  * Validation helper with descriptive error messages
+ * Accepts both block-based and scene-based editing instructions
  */
 export function validateEditingInstruction(input: unknown): {
   success: true;
-  data: z.infer<typeof editingInstructionSchema>;
+  data: z.infer<typeof unifiedEditingInstructionSchema>;
 } | {
   success: false;
   error: string;
 } {
   try {
-    // First, parse with Zod schema
-    const parsed = editingInstructionSchema.parse(input);
+    // First, parse with Zod schema (handles both block-based and scene-based)
+    const parsed = unifiedEditingInstructionSchema.parse(input);
 
     // Then validate template version against registry
     const templateValidation = validateTemplateVersion(
@@ -333,4 +334,67 @@ export const sceneSchema = z.discriminatedUnion('type', [
   outroSceneSchema,
   exampleSceneSchema,
   transitionSceneSchema,
+]);
+
+/**
+ * Scene-Based Editing Instruction Schema
+ * For templates like lesson-video-16x9 that use scene-based composition.
+ *
+ * Key differences from block-based schema:
+ * - Requires aspectRatio field (16:9 or 9:16)
+ * - Uses scenes array instead of top-level content blocks
+ * - Each scene contains its own content blocks and background
+ * - Global audioBlocks/captionBlock for cross-scene audio/captions
+ */
+export const sceneBasedEditingInstructionSchema = z
+  .object({
+    templateId: z
+      .string()
+      .describe('Template identifier (e.g., "lesson-video-16x9")'),
+    version: z
+      .string()
+      .regex(/^\d+\.\d+\.\d+$/, 'Must be semver format like "1.0.0"')
+      .describe('Template version'),
+    aspectRatio: z
+      .enum(['16:9', '9:16'])
+      .describe('Required for scene-based templates'),
+    fps: z
+      .number()
+      .int()
+      .positive()
+      .default(30)
+      .describe('Frames per second'),
+    scenes: z
+      .array(sceneSchema)
+      .min(1)
+      .describe('Array of scenes - at least one scene required'),
+    audioBlocks: z
+      .array(audioBlockSchema)
+      .default([])
+      .describe('Global audio like background music'),
+    captionBlock: captionBlockSchema
+      .optional()
+      .describe('Global captions spanning multiple scenes'),
+    metadata: z
+      .record(z.unknown())
+      .optional()
+      .describe('Optional metadata like requester ID, timestamp'),
+    webhookUrl: z
+      .string()
+      .url()
+      .optional()
+      .describe('Optional webhook URL for job completion callback'),
+  })
+  .strict();
+
+/**
+ * Unified Editing Instruction Schema
+ * Accepts both block-based and scene-based formats via union.
+ *
+ * The union tries block-based first, then scene-based.
+ * Both use .strict() so invalid payloads will fail clearly.
+ */
+export const unifiedEditingInstructionSchema = z.union([
+  editingInstructionSchema,
+  sceneBasedEditingInstructionSchema,
 ]);

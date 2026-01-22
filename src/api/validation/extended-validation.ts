@@ -1,7 +1,8 @@
 // src/api/validation/extended-validation.ts
 import { validateEditingInstruction } from '../../shared/schemas';
 import { templateRegistry } from '../../shared/registry';
-import type { EditingInstruction } from '../../shared/types';
+import type { UnifiedEditingInstruction } from '../../shared/types';
+import { isSceneBasedInstruction } from '../../shared/types';
 
 /**
  * Configuration for validation limits.
@@ -17,7 +18,7 @@ const VALIDATION_CONFIG = {
 export type ValidationResult =
   | {
       success: true;
-      data: EditingInstruction;
+      data: UnifiedEditingInstruction;
     }
   | {
       success: false;
@@ -84,9 +85,9 @@ export function validateRenderRequest(input: unknown): ValidationResult {
 /**
  * VALID-03: Enforce media duration limits to prevent resource exhaustion.
  */
-function validateDurationLimits(data: EditingInstruction): { valid: true } | { valid: false; error: string } {
-  // Check target duration
-  if (data.targetDurationFrames && data.targetDurationFrames > VALIDATION_CONFIG.MAX_DURATION_FRAMES) {
+function validateDurationLimits(data: UnifiedEditingInstruction): { valid: true } | { valid: false; error: string } {
+  // Check target duration (block-based only)
+  if ('targetDurationFrames' in data && data.targetDurationFrames && data.targetDurationFrames > VALIDATION_CONFIG.MAX_DURATION_FRAMES) {
     const maxMinutes = Math.floor(VALIDATION_CONFIG.MAX_DURATION_FRAMES / (data.fps * 60));
     return {
       valid: false,
@@ -94,22 +95,78 @@ function validateDurationLimits(data: EditingInstruction): { valid: true } | { v
     };
   }
 
-  // Check individual block durations
-  const allBlocks = [
-    ...data.videoBlocks,
-    ...data.audioBlocks,
-    ...data.imageBlocks,
-    ...data.gifBlocks,
-    ...data.lottieBlocks,
-  ];
+  // Check scene durations (scene-based only)
+  if (isSceneBasedInstruction(data)) {
+    const totalDuration = data.scenes.reduce((sum, scene) =>
+      scene.enabled ? sum + scene.durationFrames : sum, 0
+    );
 
-  for (const block of allBlocks) {
-    if (block.durationFrames && block.durationFrames > VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES) {
-      const maxMinutes = Math.floor(VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES / (data.fps * 60));
+    if (totalDuration > VALIDATION_CONFIG.MAX_DURATION_FRAMES) {
+      const maxMinutes = Math.floor(VALIDATION_CONFIG.MAX_DURATION_FRAMES / (data.fps * 60));
       return {
         valid: false,
-        error: `Block "${block.id}" duration exceeds maximum of ${maxMinutes} minutes (${VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES} frames). Requested: ${block.durationFrames} frames.`,
+        error: `Total scene duration exceeds maximum of ${maxMinutes} minutes (${VALIDATION_CONFIG.MAX_DURATION_FRAMES} frames at ${data.fps}fps). Total: ${totalDuration} frames.`,
       };
+    }
+
+    // Check individual scene durations and blocks within scenes
+    for (const scene of data.scenes) {
+      if (scene.durationFrames > VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES) {
+        const maxMinutes = Math.floor(VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES / (data.fps * 60));
+        return {
+          valid: false,
+          error: `Scene "${scene.id}" duration exceeds maximum of ${maxMinutes} minutes (${VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES} frames). Requested: ${scene.durationFrames} frames.`,
+        };
+      }
+
+      // Check blocks within this scene
+      const sceneBlocks = [
+        ...scene.videoBlocks,
+        ...scene.audioBlocks,
+        ...scene.imageBlocks,
+        ...scene.gifBlocks,
+        ...scene.lottieBlocks,
+      ];
+
+      for (const block of sceneBlocks) {
+        if (block.durationFrames && block.durationFrames > VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES) {
+          const maxMinutes = Math.floor(VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES / (data.fps * 60));
+          return {
+            valid: false,
+            error: `Block "${block.id}" in scene "${scene.id}" duration exceeds maximum of ${maxMinutes} minutes (${VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES} frames). Requested: ${block.durationFrames} frames.`,
+          };
+        }
+      }
+    }
+
+    // Check global audio blocks
+    for (const block of data.audioBlocks) {
+      if (block.durationFrames && block.durationFrames > VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES) {
+        const maxMinutes = Math.floor(VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES / (data.fps * 60));
+        return {
+          valid: false,
+          error: `Global audio block "${block.id}" duration exceeds maximum of ${maxMinutes} minutes (${VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES} frames). Requested: ${block.durationFrames} frames.`,
+        };
+      }
+    }
+  } else {
+    // Block-based validation (original logic)
+    const allBlocks = [
+      ...data.videoBlocks,
+      ...data.audioBlocks,
+      ...data.imageBlocks,
+      ...data.gifBlocks,
+      ...data.lottieBlocks,
+    ];
+
+    for (const block of allBlocks) {
+      if (block.durationFrames && block.durationFrames > VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES) {
+        const maxMinutes = Math.floor(VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES / (data.fps * 60));
+        return {
+          valid: false,
+          error: `Block "${block.id}" duration exceeds maximum of ${maxMinutes} minutes (${VALIDATION_CONFIG.MAX_BLOCK_DURATION_FRAMES} frames). Requested: ${block.durationFrames} frames.`,
+        };
+      }
     }
   }
 
@@ -119,12 +176,10 @@ function validateDurationLimits(data: EditingInstruction): { valid: true } | { v
 /**
  * VALID-04: Validate aspect ratio compatibility per template.
  *
- * Currently all templates support all aspect ratios (educational-16x9 and educational-9x16
- * use the same schema). This function validates that the requested template exists for
- * the desired aspect ratio.
+ * For scene-based templates: validates that aspectRatio field matches template requirements.
+ * For block-based templates: validates that template ID matches expected aspect ratio.
  */
-function validateAspectRatioCompatibility(data: EditingInstruction): { valid: true } | { valid: false; error: string } {
-  // Extract aspect ratio from template ID if present
+function validateAspectRatioCompatibility(data: UnifiedEditingInstruction): { valid: true } | { valid: false; error: string } {
   const templateId = data.templateId;
 
   // Check if template exists in registry (already done in schema validation,
@@ -141,8 +196,20 @@ function validateAspectRatioCompatibility(data: EditingInstruction): { valid: tr
     };
   }
 
-  // For now, all registered templates are valid for their declared aspect ratio
-  // Future: Add aspect ratio metadata to registry and validate here
+  // For scene-based templates, verify aspectRatio matches template expectation
+  if (isSceneBasedInstruction(data)) {
+    const expectedAspectRatio = templateId.includes('16x9') ? '16:9' : templateId.includes('9x16') ? '9:16' : null;
+
+    if (expectedAspectRatio && data.aspectRatio !== expectedAspectRatio) {
+      return {
+        valid: false,
+        error: `Template "${templateId}" expects aspect ratio "${expectedAspectRatio}" but received "${data.aspectRatio}".`,
+      };
+    }
+  }
+
+  // For block-based templates, aspect ratio is encoded in template ID
+  // All registered templates are valid for their declared aspect ratio
   return { valid: true };
 }
 
@@ -151,56 +218,134 @@ function validateAspectRatioCompatibility(data: EditingInstruction): { valid: tr
  *
  * Examples of contradictions:
  * - Multiple blocks with same ID (ambiguous reference)
- * - startFrame + durationFrames exceeds targetDurationFrames
- * - Block references non-existent dependencies
+ * - startFrame + durationFrames exceeds targetDurationFrames (block-based)
+ * - Scene blocks exceed scene duration (scene-based)
+ * - Duplicate scene IDs
  */
-function validateNoContradictions(data: EditingInstruction): { valid: true } | { valid: false; error: string } {
-  // Check for duplicate block IDs across all block types
-  const allBlockIds = new Map<string, string[]>();
+function validateNoContradictions(data: UnifiedEditingInstruction): { valid: true } | { valid: false; error: string } {
+  if (isSceneBasedInstruction(data)) {
+    // Scene-based validation
+    const sceneIds = new Set<string>();
 
-  const blockTypes = [
-    { name: 'textBlocks', blocks: data.textBlocks },
-    { name: 'imageBlocks', blocks: data.imageBlocks },
-    { name: 'videoBlocks', blocks: data.videoBlocks },
-    { name: 'audioBlocks', blocks: data.audioBlocks },
-    { name: 'gifBlocks', blocks: data.gifBlocks },
-    { name: 'lottieBlocks', blocks: data.lottieBlocks },
-  ] as const;
-
-  for (const { name, blocks } of blockTypes) {
-    for (const block of blocks) {
-      const existing = allBlockIds.get(block.id);
-      if (existing) {
-        existing.push(name);
-      } else {
-        allBlockIds.set(block.id, [name]);
+    for (const scene of data.scenes) {
+      // Check for duplicate scene IDs
+      if (sceneIds.has(scene.id)) {
+        return {
+          valid: false,
+          error: `Duplicate scene ID "${scene.id}". Each scene must have a unique ID.`,
+        };
       }
-    }
-  }
+      sceneIds.add(scene.id);
 
-  // Check for duplicates
-  for (const [id, types] of allBlockIds) {
-    if (types.length > 1) {
-      return {
-        valid: false,
-        error: `Duplicate block ID "${id}" found in: ${types.join(', ')}. Each block must have a unique ID.`,
-      };
-    }
-  }
+      // Check for duplicate block IDs within this scene
+      const allBlockIds = new Map<string, string[]>();
 
-  // Check for timing contradictions
-  if (data.targetDurationFrames) {
-    for (const { name, blocks } of blockTypes) {
-      for (const block of blocks) {
-        const startFrame = block.startFrame ?? 0;
-        const durationFrames = block.durationFrames ?? data.targetDurationFrames - startFrame;
-        const endFrame = startFrame + durationFrames;
+      const blockTypes = [
+        { name: 'textBlocks', blocks: scene.textBlocks },
+        { name: 'imageBlocks', blocks: scene.imageBlocks },
+        { name: 'videoBlocks', blocks: scene.videoBlocks },
+        { name: 'audioBlocks', blocks: scene.audioBlocks },
+        { name: 'gifBlocks', blocks: scene.gifBlocks },
+        { name: 'lottieBlocks', blocks: scene.lottieBlocks },
+      ] as const;
 
-        if (endFrame > data.targetDurationFrames) {
+      for (const { name, blocks } of blockTypes) {
+        for (const block of blocks) {
+          const existing = allBlockIds.get(block.id);
+          if (existing) {
+            existing.push(name);
+          } else {
+            allBlockIds.set(block.id, [name]);
+          }
+        }
+      }
+
+      // Check for duplicates within scene
+      for (const [id, types] of allBlockIds) {
+        if (types.length > 1) {
           return {
             valid: false,
-            error: `Block "${block.id}" in ${name} extends beyond target duration. Block ends at frame ${endFrame}, but target duration is ${data.targetDurationFrames} frames.`,
+            error: `Duplicate block ID "${id}" in scene "${scene.id}" found in: ${types.join(', ')}. Each block must have a unique ID.`,
           };
+        }
+      }
+
+      // Check for timing contradictions within scene
+      for (const { name, blocks } of blockTypes) {
+        for (const block of blocks) {
+          const startFrame = block.startFrame ?? 0;
+          const durationFrames = block.durationFrames ?? scene.durationFrames - startFrame;
+          const endFrame = startFrame + durationFrames;
+
+          if (endFrame > scene.durationFrames) {
+            return {
+              valid: false,
+              error: `Block "${block.id}" in ${name} of scene "${scene.id}" extends beyond scene duration. Block ends at frame ${endFrame}, but scene duration is ${scene.durationFrames} frames.`,
+            };
+          }
+        }
+      }
+    }
+
+    // Check global audio blocks for duplicates
+    const globalAudioIds = new Set<string>();
+    for (const block of data.audioBlocks) {
+      if (globalAudioIds.has(block.id)) {
+        return {
+          valid: false,
+          error: `Duplicate global audio block ID "${block.id}". Each block must have a unique ID.`,
+        };
+      }
+      globalAudioIds.add(block.id);
+    }
+  } else {
+    // Block-based validation (original logic)
+    const allBlockIds = new Map<string, string[]>();
+
+    const blockTypes = [
+      { name: 'textBlocks', blocks: data.textBlocks },
+      { name: 'imageBlocks', blocks: data.imageBlocks },
+      { name: 'videoBlocks', blocks: data.videoBlocks },
+      { name: 'audioBlocks', blocks: data.audioBlocks },
+      { name: 'gifBlocks', blocks: data.gifBlocks },
+      { name: 'lottieBlocks', blocks: data.lottieBlocks },
+    ] as const;
+
+    for (const { name, blocks } of blockTypes) {
+      for (const block of blocks) {
+        const existing = allBlockIds.get(block.id);
+        if (existing) {
+          existing.push(name);
+        } else {
+          allBlockIds.set(block.id, [name]);
+        }
+      }
+    }
+
+    // Check for duplicates
+    for (const [id, types] of allBlockIds) {
+      if (types.length > 1) {
+        return {
+          valid: false,
+          error: `Duplicate block ID "${id}" found in: ${types.join(', ')}. Each block must have a unique ID.`,
+        };
+      }
+    }
+
+    // Check for timing contradictions
+    if (data.targetDurationFrames) {
+      for (const { name, blocks } of blockTypes) {
+        for (const block of blocks) {
+          const startFrame = block.startFrame ?? 0;
+          const durationFrames = block.durationFrames ?? data.targetDurationFrames - startFrame;
+          const endFrame = startFrame + durationFrames;
+
+          if (endFrame > data.targetDurationFrames) {
+            return {
+              valid: false,
+              error: `Block "${block.id}" in ${name} extends beyond target duration. Block ends at frame ${endFrame}, but target duration is ${data.targetDurationFrames} frames.`,
+            };
+          }
         }
       }
     }

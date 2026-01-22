@@ -1,12 +1,12 @@
 // src/api/queue/types.ts
-import type { EditingInstruction } from '../../shared/types';
+import type { UnifiedEditingInstruction } from '../../shared/types';
 
 /**
  * Data stored with each render job in the queue.
  */
 export interface RenderJobData {
-  /** The editing instruction to render */
-  instruction: EditingInstruction;
+  /** The editing instruction to render (supports both block-based and scene-based formats) */
+  instruction: UnifiedEditingInstruction;
   /** When the job was submitted */
   submittedAt: string;
   /** Optional callback URL for webhook notification */
