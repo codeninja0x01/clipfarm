@@ -6,23 +6,23 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 
 **Core value:** Automated video generation must be deterministic, asynchronous, and version-safe — templates evolve without breaking existing workflows, and orchestrators declare intent without touching media binaries.
 
-**Current focus:** Phase 3 - Job Queue & Workers
+**Current focus:** Phase 4 - Storage & Webhooks
 
 ## Current Position
 
-Phase: 3 of 4 (Job Queue & Workers)
-Plan: 4 of 4 in current phase
-Status: Phase Complete
-Last activity: 2026-01-22 — Completed 03-04-PLAN.md (Worker Integration Test)
+Phase: 4 of 4 (Storage & Webhooks)
+Plan: 1 of 3 in current phase
+Status: In progress
+Last activity: 2026-01-22 — Completed 04-01-PLAN.md (GCS Storage Module)
 
-Progress: [███████████░░░] 79% (11 of 14 total plans complete)
+Progress: [████████████░░] 86% (12 of 14 total plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
-- Average duration: 8.0 min
-- Total execution time: 1.5 hours
+- Total plans completed: 12
+- Average duration: 7.4 min
+- Total execution time: 1.6 hours
 
 **By Phase:**
 
@@ -31,10 +31,11 @@ Progress: [███████████░░░] 79% (11 of 14 total plans
 | 01-template-system | 4 | 25 min | 6.3 min |
 | 02-database-and-api | 3 | 15 min | 5.0 min |
 | 03-job-queue-&-workers | 4 | 47 min | 11.8 min |
+| 04-storage-and-webhooks | 1 | 2 min | 2.0 min |
 
 **Recent Trend:**
-- Last 5 plans: 02-03 (5 min), 03-01 (3 min), 03-02 (2 min), 03-03 (2 min), 03-04 (40 min)
-- Trend: Phase 3 complete; 03-04 took longer due to integration testing and human verification
+- Last 5 plans: 03-01 (3 min), 03-02 (2 min), 03-03 (2 min), 03-04 (40 min), 04-01 (2 min)
+- Trend: Phase 4 started; 04-01 quick module creation without integration complexity
 
 *Updated after each plan completion*
 
@@ -85,6 +86,12 @@ Recent decisions affecting current work:
 - Integration test polls job status every 2 seconds with 5-minute timeout (03-04)
 - Test covers three critical scenarios: basic render, idempotency, disabled blocks (03-04)
 - Composition IDs use dashes not periods (v1-0-0 format) for Remotion validation (03-04)
+- Application Default Credentials (ADC) for GCS authentication works in dev (gcloud CLI) and prod (service account) without code changes (04-01)
+- GCS_BUCKET_NAME validated at module load time to fail fast if missing (04-01)
+- Video storage path structure: videos/{templateId}/{version}/{jobId}_{template}_{version}.mp4 for template-based organization (04-01)
+- Streaming uploads via bucket.upload() to handle large video files efficiently (04-01)
+- GCS client retry strategy: autoRetry=true, maxRetries=5, exponential backoff up to 64s (04-01)
+- Content-Type set to video/mp4 for proper browser playback behavior (04-01)
 
 ### Pending Todos
 
@@ -96,7 +103,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-22T02:41:04Z
-Stopped at: Completed Phase 3 (Job Queue & Workers) - all 4 plans verified
+Last session: 2026-01-22T03:56:34Z
+Stopped at: Completed 04-01-PLAN.md (GCS Storage Module)
 Resume file: None
-Next action: Plan Phase 4 (File Storage & Output)
+Next action: Execute 04-02 (Webhook Delivery) and 04-03 (Worker Integration)
