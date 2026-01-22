@@ -1,10 +1,8 @@
 import React from 'react';
 import { Composition } from 'remotion';
-import { Educational16x9 } from './compositions/Educational16x9';
-import { Educational9x16 } from './compositions/Educational9x16';
-import { educationalSchema } from './compositions/Educational16x9/schema';
-import { calculateMetadata as calc16x9 } from './compositions/Educational16x9/metadata';
-import { calculateMetadata as calc9x16 } from './compositions/Educational9x16/metadata';
+import { LessonVideo16x9 } from './compositions/LessonVideo16x9';
+import { lessonVideoSchema } from './compositions/LessonVideo16x9/schema';
+import { calculateMetadata } from './compositions/LessonVideo16x9/metadata';
 
 /**
  * Remotion Root - Template Registry
@@ -32,59 +30,34 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition
-        id={`educational-16x9-v${TEMPLATE_VERSION_ID}`}
-        component={Educational16x9}
+        id={`lesson-video-16x9-v${TEMPLATE_VERSION_ID}`}
+        component={LessonVideo16x9}
         durationInFrames={300}
         fps={30}
         width={1920}
         height={1080}
-        schema={educationalSchema}
-        calculateMetadata={calc16x9}
+        schema={lessonVideoSchema}
+        calculateMetadata={calculateMetadata}
         defaultProps={{
-          templateId: 'educational-16x9',
+          templateId: 'lesson-video-16x9',
           version: TEMPLATE_VERSION,
           fps: 30,
-          textBlocks: [
+          globalAudioVolume: 0.3,
+          scenes: [
             {
-              id: 'title',
-              text: 'Sample Educational Video',
+              id: 'intro',
+              type: 'intro',
+              durationFrames: 150,
               enabled: true,
+              title: 'Sample Lesson',
+              textBlocks: [],
+              imageBlocks: [],
+              videoBlocks: [],
+              audioBlocks: [],
+              gifBlocks: [],
+              lottieBlocks: [],
             },
           ],
-          imageBlocks: [],
-          videoBlocks: [],
-          audioBlocks: [],
-          gifBlocks: [],
-          lottieBlocks: [],
-          captionBlock: undefined,
-        }}
-      />
-      <Composition
-        id={`educational-9x16-v${TEMPLATE_VERSION_ID}`}
-        component={Educational9x16}
-        durationInFrames={300}
-        fps={30}
-        width={1080}
-        height={1920}
-        schema={educationalSchema}
-        calculateMetadata={calc9x16}
-        defaultProps={{
-          templateId: 'educational-9x16',
-          version: TEMPLATE_VERSION,
-          fps: 30,
-          textBlocks: [
-            {
-              id: 'title',
-              text: 'Sample Educational Video',
-              enabled: true,
-            },
-          ],
-          imageBlocks: [],
-          videoBlocks: [],
-          audioBlocks: [],
-          gifBlocks: [],
-          lottieBlocks: [],
-          captionBlock: undefined,
         }}
       />
     </>
