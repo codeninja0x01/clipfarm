@@ -67,7 +67,7 @@ Plans:
 
 **Depends on**: Phase 2
 
-**Requirements**: QUEUE-01, QUEUE-02, QUEUE-03, QUEUE-04, WORKER-01, WORKER-02, WORKER-03, WORKER-04, RELIABLE-01, RELIABLE-02, RELIABLE-03, RELIABLE-04
+**Requirements**: QUEUE-01, QUEUE-02, QUEUE-03, QUEUE-04, WORKER-01, WORKER-03, WORKER-04, RELIABLE-01, RELIABLE-02, RELIABLE-04
 
 **Success Criteria** (what must be TRUE):
   1. Jobs enqueue to distributed queue without blocking API responses
@@ -89,7 +89,7 @@ Plans:
 
 **Depends on**: Phase 3
 
-**Requirements**: STORAGE-01, STORAGE-02, STORAGE-03, WEBHOOK-01, WEBHOOK-02, WEBHOOK-03, WEBHOOK-04
+**Requirements**: STORAGE-01, STORAGE-02, STORAGE-03, WEBHOOK-01, WEBHOOK-02, WEBHOOK-03, WEBHOOK-04, WORKER-02, RELIABLE-03
 
 **Success Criteria** (what must be TRUE):
   1. Completed videos upload to S3-compatible storage with accessible URLs
@@ -117,4 +117,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 ---
 *Roadmap created: 2026-01-21*
-*Last updated: 2026-01-22 after Phase 3 planning*
+*Last updated: 2026-01-22 (moved WORKER-02, RELIABLE-03 to Phase 4)*

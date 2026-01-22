@@ -131,7 +131,7 @@
 | QUEUE-03 | Phase 3 | Pending |
 | QUEUE-04 | Phase 3 | Pending |
 | WORKER-01 | Phase 3 | Pending |
-| WORKER-02 | Phase 3 | Pending |
+| WORKER-02 | Phase 4 | Pending |
 | WORKER-03 | Phase 3 | Pending |
 | WORKER-04 | Phase 3 | Pending |
 | STORAGE-01 | Phase 4 | Pending |
@@ -164,7 +164,7 @@
 | VALID-05 | Phase 2 | Pending |
 | RELIABLE-01 | Phase 3 | Pending |
 | RELIABLE-02 | Phase 3 | Pending |
-| RELIABLE-03 | Phase 3 | Pending |
+| RELIABLE-03 | Phase 4 | Pending |
 | RELIABLE-04 | Phase 3 | Pending |
 
 **Coverage:**
@@ -175,9 +175,9 @@
 **By Phase:**
 - Phase 1 (Template System): 16 requirements
 - Phase 2 (Database & API): 9 requirements
-- Phase 3 (Job Queue & Workers): 12 requirements
-- Phase 4 (Storage & Webhooks): 7 requirements
+- Phase 3 (Job Queue & Workers): 10 requirements
+- Phase 4 (Storage & Webhooks): 9 requirements
 
 ---
 *Requirements defined: 2026-01-21*
-*Last updated: 2026-01-21 after roadmap creation (traceability populated)*
+*Last updated: 2026-01-22 (moved WORKER-02, RELIABLE-03 to Phase 4)*
