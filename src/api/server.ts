@@ -26,6 +26,7 @@ export function buildServer(): FastifyInstance {
 
   // Register routes
   server.register(renderRoutes, { prefix: '/api/v1' });
+  server.register(jobRoutes, { prefix: '/api/v1' });
 
   // Health check endpoint
   server.get('/health', async () => ({ status: 'ok' }));
