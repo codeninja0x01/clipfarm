@@ -13,7 +13,7 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 Phase: 4 of 4 (Storage & Webhooks)
 Plan: 3 of 3 in current phase
 Status: Phase complete
-Last activity: 2026-01-22 — Completed quick task 006: Fix API Schema Validation to Accept LessonVideo16x9
+Last activity: 2026-01-22 — Completed quick task 007: Add Global Caption Support with Styling
 
 Progress: [██████████████] 100% (14 of 14 total plans complete)
 
@@ -111,6 +111,11 @@ Recent decisions affecting current work:
 - Scene duration specified in durationFrames to match template implementation (quick-005)
 - Route-level validation is permissive (templateId/version only), full validation delegated to validateRenderRequest() (quick-006)
 - Extended validation functions handle both block-based and scene-based templates with optional array checks (quick-006)
+- Caption styling controlled via globalCaptionSchema with color, font, background, padding options (quick-007)
+- Caption animations use interpolate() for deterministic entrance/exit effects (fadeIn, slideUp, scaleIn, etc.) (quick-007)
+- Captions support both inline SRT content and URL fetching for flexibility (quick-007)
+- Caption position controlled by top/center/bottom anchor with configurable yOffset and xPadding (quick-007)
+- CaptionBlock maintains backward compatibility with old captionBlockSchema via union types (quick-007)
 
 ### Pending Todos
 
@@ -122,8 +127,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-22T07:24:43Z
-Stopped at: Completed quick task 006 (Fix API Schema Validation to Accept LessonVideo16x9)
+Last session: 2026-01-22T08:13:56Z
+Stopped at: Completed quick task 007 (Add Global Caption Support with Styling)
 Resume file: None
 Next action: Production deployment or v2 planning
 
@@ -139,3 +144,4 @@ Quick tasks are standalone improvements outside planned phases:
 | 004 | Refactor to Template-Specific Scene Schemas | ✓ DONE | 2026-01-22 |
 | 005 | Restore LessonVideo16x9 and Delete Educational Templates | ✓ DONE | 2026-01-22 |
 | 006 | Fix API Schema Validation to Accept LessonVideo16x9 | ✓ DONE | 2026-01-22 |
+| 007 | Add Global Caption Support with Styling | ✓ DONE | 2026-01-22 |
