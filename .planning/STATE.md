@@ -11,18 +11,18 @@ See: .planning/PROJECT.md (updated 2026-01-21)
 ## Current Position
 
 Phase: 3 of 4 (Job Queue & Workers)
-Plan: 1 of 3 in current phase
+Plan: 2 of 3 in current phase
 Status: In progress
-Last activity: 2026-01-22 — Completed 03-01-PLAN.md
+Last activity: 2026-01-22 — Completed 03-02-PLAN.md
 
-Progress: [█████████████░] 57% (8 of 14 total plans complete)
+Progress: [█████████░░░░░] 64% (9 of 14 total plans complete)
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8
-- Average duration: 5.4 min
-- Total execution time: 0.7 hours
+- Total plans completed: 9
+- Average duration: 5.0 min
+- Total execution time: 0.8 hours
 
 **By Phase:**
 
@@ -30,11 +30,11 @@ Progress: [█████████████░] 57% (8 of 14 total plans 
 |-------|-------|-------|----------|
 | 01-template-system | 4 | 25 min | 6.3 min |
 | 02-database-and-api | 3 | 15 min | 5.0 min |
-| 03-job-queue-&-workers | 1 | 3 min | 3.0 min |
+| 03-job-queue-&-workers | 2 | 5 min | 2.5 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-04 (9 min), 02-01 (6 min), 02-02 (4 min), 02-03 (5 min), 03-01 (3 min)
-- Trend: Improving (Phase 3 avg 3.0 min, fastest yet)
+- Last 5 plans: 02-01 (6 min), 02-02 (4 min), 02-03 (5 min), 03-01 (3 min), 03-02 (2 min)
+- Trend: Improving (Phase 3 avg 2.5 min, fastest yet)
 
 *Updated after each plan completion*
 
@@ -74,6 +74,10 @@ Recent decisions affecting current work:
 - Enabled disableWebSecurity and enableMultiProcessOnLinux chromium options for local file access and performance (03-01)
 - Registered process handlers (exit, SIGTERM, SIGINT) to prevent orphaned Chrome processes (03-01)
 - Error classification matches Phase 2 validation error codes for consistent retry behavior (03-01)
+- Entry point set to './src/index.ts' for Remotion bundler (03-02)
+- Template validation uses getCompositionId() from registry, throws on invalid template/version (03-02)
+- Render timeout configurable via RENDER_TIMEOUT_MS env var (default 5 minutes) (03-02)
+- Progress scaled: 10% bundle start, 20% composition select, 30-90% render, 100% complete (03-02)
 
 ### Pending Todos
 
@@ -85,7 +89,7 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-01-22T01:41:35Z
-Stopped at: Completed 03-01-PLAN.md
+Last session: 2026-01-22T01:47:06Z
+Stopped at: Completed 03-02-PLAN.md
 Resume file: None
-Next action: Execute 03-02 (Render Executor)
+Next action: Execute 03-03 (Worker Process)
