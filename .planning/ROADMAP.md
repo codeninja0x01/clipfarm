@@ -76,10 +76,13 @@ Plans:
   4. Duplicate render requests are handled idempotently (same input produces same job)
   5. Job state updates reflect transitions (pending, processing, completed, failed)
 
-**Plans**: TBD
+**Plans**: 4 plans
 
 Plans:
-- [ ] (Plans will be added during phase planning)
+- [ ] 03-01-PLAN.md — Worker infrastructure (browser pool, error classification)
+- [ ] 03-02-PLAN.md — Render executor with Remotion integration
+- [ ] 03-03-PLAN.md — Worker process entry point with graceful shutdown
+- [ ] 03-04-PLAN.md — Worker integration testing and verification
 
 ### Phase 4: Storage & Webhooks
 **Goal**: Rendered videos persist in storage and completion callbacks deliver to orchestrators
@@ -109,9 +112,9 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Template System | 4/4 | Complete | 2026-01-21 |
 | 2. Database & API | 3/3 | Complete | 2026-01-22 |
-| 3. Job Queue & Workers | 0/TBD | Not started | - |
+| 3. Job Queue & Workers | 0/4 | Planned | - |
 | 4. Storage & Webhooks | 0/TBD | Not started | - |
 
 ---
 *Roadmap created: 2026-01-21*
-*Last updated: 2026-01-22 after Phase 2 execution*
+*Last updated: 2026-01-22 after Phase 3 planning*
