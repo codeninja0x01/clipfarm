@@ -231,3 +231,106 @@ export function validateEditingInstruction(input: unknown): {
     };
   }
 }
+
+// ============================================================================
+// SCENE TYPES for lesson video composition
+// ============================================================================
+
+/**
+ * Scene types for educational lesson videos.
+ * Scenes are containers that combine background + content blocks.
+ */
+export const sceneTypeEnum = z.enum([
+  'intro',
+  'teaching',
+  'quiz',
+  'answer',
+  'outro',
+  'example',    // For code/demo examples
+  'transition', // For scene transitions
+]);
+
+/**
+ * Background options for scenes.
+ * Each scene can have its own background: solid color, image, or video.
+ */
+export const backgroundSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('color'), value: z.string().regex(/^#[0-9a-fA-F]{6}$/) }).strict(),
+  z.object({ type: z.literal('image'), url: z.string().url() }).strict(),
+  z.object({ type: z.literal('video'), url: z.string().url(), volume: z.number().min(0).max(1).optional() }).strict(),
+]);
+
+/**
+ * Base scene schema - all scene types extend this.
+ * A scene is a time-based container with optional background and content blocks.
+ */
+export const baseSceneSchema = z.object({
+  id: z.string().describe('Unique scene identifier'),
+  type: sceneTypeEnum,
+  enabled: z.boolean().default(true),
+  durationFrames: z.number().int().positive().describe('Scene duration in frames'),
+  background: backgroundSchema.optional().describe('Optional scene-specific background'),
+  // Content blocks within this scene
+  textBlocks: z.array(textBlockSchema).default([]),
+  imageBlocks: z.array(imageBlockSchema).default([]),
+  videoBlocks: z.array(videoBlockSchema).default([]),
+  audioBlocks: z.array(audioBlockSchema).default([]),
+  gifBlocks: z.array(gifBlockSchema).default([]),
+  lottieBlocks: z.array(lottieBlockSchema).default([]),
+}).strict();
+
+/**
+ * Scene-specific schemas with type discriminant and scene-specific properties.
+ */
+
+export const introSceneSchema = baseSceneSchema.extend({
+  type: z.literal('intro'),
+  title: z.string().describe('Lesson title'),
+  subtitle: z.string().optional().describe('Optional subtitle'),
+}).strict();
+
+export const teachingSceneSchema = baseSceneSchema.extend({
+  type: z.literal('teaching'),
+  topic: z.string().describe('Teaching topic/heading'),
+}).strict();
+
+export const quizSceneSchema = baseSceneSchema.extend({
+  type: z.literal('quiz'),
+  question: z.string().describe('Quiz question text'),
+  options: z.array(z.string()).min(2).max(6).optional().describe('Multiple choice options'),
+}).strict();
+
+export const answerSceneSchema = baseSceneSchema.extend({
+  type: z.literal('answer'),
+  correctAnswer: z.string().describe('The correct answer'),
+  explanation: z.string().optional().describe('Optional explanation'),
+}).strict();
+
+export const outroSceneSchema = baseSceneSchema.extend({
+  type: z.literal('outro'),
+  callToAction: z.string().optional().describe('CTA text like "Subscribe!"'),
+}).strict();
+
+export const exampleSceneSchema = baseSceneSchema.extend({
+  type: z.literal('example'),
+  label: z.string().optional().describe('Example label like "Example 1"'),
+}).strict();
+
+export const transitionSceneSchema = baseSceneSchema.extend({
+  type: z.literal('transition'),
+  transitionText: z.string().optional().describe('Text shown during transition'),
+}).strict();
+
+/**
+ * Discriminated union of all scene types.
+ * Type-safe scene handling based on scene.type field.
+ */
+export const sceneSchema = z.discriminatedUnion('type', [
+  introSceneSchema,
+  teachingSceneSchema,
+  quizSceneSchema,
+  answerSceneSchema,
+  outroSceneSchema,
+  exampleSceneSchema,
+  transitionSceneSchema,
+]);
